@@ -5,7 +5,8 @@ import '../controllers/locale_controller.dart';
 import '../utils/app_colors.dart';
 import 'contact_screen.dart';
 import 'booking_screen.dart';
-import 'admin/admin_login_screen.dart';
+import 'my_bookings_screen.dart';
+import '../services/whatsapp_service.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -14,18 +15,34 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.lightBackground,
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => WhatsAppService.launchGeneralInquiry(),
+        backgroundColor: const Color(0xFF25D366),
+        icon: const Icon(Icons.chat, color: Colors.white),
+        label: Builder(
+          builder: (context) {
+            final isMobile = MediaQuery.of(context).size.width < 600;
+            return Text(
+              isMobile ? 'WhatsApp' : 'Chat with Us',
+              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            );
+          }
+        ),
+      ),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final isDesktop = constraints.maxWidth > 900;
+          final isMobile = constraints.maxWidth < 600;
           return SingleChildScrollView(
             child: Column(
               children: [
-                _buildNavBar(context, isDesktop),
-                _buildHeroSection(context, isDesktop),
-                _buildSpecialtiesSection(context, isDesktop),
-                _buildWhyChooseUsSection(context, isDesktop),
-                _buildCTASection(context, isDesktop),
-                _buildFooter(context, isDesktop),
+                _buildNavBar(context, isDesktop, isMobile),
+                _buildHeroSection(context, isDesktop, isMobile),
+                _buildSpecialtiesSection(context, isDesktop, isMobile),
+                _buildTrackingSection(context, isDesktop, isMobile),
+                _buildWhyChooseUsSection(context, isDesktop, isMobile),
+                _buildCTASection(context, isDesktop, isMobile),
+                _buildFooter(context, isDesktop, isMobile),
               ],
             ),
           );
@@ -34,31 +51,32 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildNavBar(BuildContext context, bool isDesktop) {
+  Widget _buildNavBar(BuildContext context, bool isDesktop, bool isMobile) {
     final l10n = AppLocalizations.of(context);
     return Container(
       color: Colors.white,
       padding: EdgeInsets.symmetric(
-        horizontal: isDesktop ? 80 : 20,
-        vertical: 16,
+        horizontal: isMobile ? 12 : (isDesktop ? 80 : 20),
+        vertical: isMobile ? 10 : 16,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Logo
           Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(6),
                 color: AppColors.primaryOrange,
-                child: const Icon(Icons.restaurant_menu, color: Colors.white),
+                child: Icon(Icons.restaurant_menu, color: Colors.white, size: isMobile ? 18 : 24),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               Text(
-                l10n?.appTitle ?? 'Abhoy Catering',
-                style: const TextStyle(
+                l10n?.appTitle ?? 'Abhay Catering',
+                style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 20,
+                  fontSize: isMobile ? 16 : 20,
                   color: AppColors.textBlack,
                 ),
               ),
@@ -67,10 +85,13 @@ class HomeScreen extends StatelessWidget {
           if (isDesktop)
             Row(
               children: [
-                _navButton(l10n?.home ?? 'Home'),
-                _navButton(l10n?.services ?? 'Services'),
-                _navButton(l10n?.gallery ?? 'Gallery'),
-                _navButton(l10n?.about ?? 'About'),
+                _navButton(l10n?.home ?? 'Home', () {}),
+                _navButton(l10n?.services ?? 'Services', () {}),
+                _navButton(l10n?.gallery ?? 'Gallery', () {}),
+                _navButton(l10n?.about ?? 'About', () {}),
+                _navButton(l10n?.myBookings ?? 'My Bookings', () {
+                  Get.to(() => const MyBookingsScreen());
+                }),
                 TextButton(
                   onPressed: () {
                     Navigator.push(
@@ -88,16 +109,17 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Obx(() {
                 final localeController = Get.find<LocaleController>();
                 return DropdownButtonHideUnderline(
                   child: DropdownButton<Locale>(
                     value: localeController.locale,
-                    icon: const Icon(Icons.language, size: 20),
-                    style: const TextStyle(
+                    icon: Icon(Icons.language, size: isMobile ? 18 : 20),
+                    style: TextStyle(
                       color: AppColors.textBlack,
-                      fontSize: 14,
+                      fontSize: isMobile ? 12 : 14,
                     ),
                     onChanged: (Locale? newValue) {
                       if (newValue != null) {
@@ -106,50 +128,46 @@ class HomeScreen extends StatelessWidget {
                     },
                     items: LocaleController.supportedLocales
                         .map<DropdownMenuItem<Locale>>((Locale locale) {
-                          return DropdownMenuItem<Locale>(
-                            value: locale,
-                            child: Row(
-                              children: [
-                                Text(_getFlag(locale.languageCode)),
-                                const SizedBox(width: 4),
-                                Text(
-                                  _getName(locale.languageCode).toUpperCase(),
-                                ),
-                              ],
+                      return DropdownMenuItem<Locale>(
+                        value: locale,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(LocaleController.getFlag(locale.languageCode)),
+                            SizedBox(width: isMobile ? 2 : 4),
+                            Text(
+                              isMobile
+                                  ? locale.languageCode.toUpperCase()
+                                  : LocaleController.getName(locale.languageCode)
+                                      .toUpperCase(),
                             ),
-                          );
-                        })
-                        .toList(),
+                          ],
+                        ),
+                      );
+                    }).toList(),
                   ),
                 );
               }),
-              const SizedBox(width: 16),
-              ElevatedButton(
-                onPressed: () {
-                  Get.to(() => const AdminLoginScreen());
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.grey[800],
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(4),
+              SizedBox(width: isMobile ? 4 : 16),
+              SizedBox(
+                height: isMobile ? 32 : 40,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Get.to(() => const BookingScreen());
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primaryOrange,
+                    foregroundColor: Colors.white,
+                    padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 20),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                  child: Text(
+                    l10n?.bookNow ?? 'Book Now',
+                    style: TextStyle(fontSize: isMobile ? 12 : 14),
                   ),
                 ),
-                child: const Text('Admin'),
-              ),
-              const SizedBox(width: 16),
-              ElevatedButton(
-                onPressed: () {
-                  Get.to(() => const BookingScreen());
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primaryOrange,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-                child: Text(l10n?.bookNow ?? 'Book Now'),
               ),
             ],
           ),
@@ -158,11 +176,11 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _navButton(String text) {
+  Widget _navButton(String text, VoidCallback onPressed) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: TextButton(
-        onPressed: () {},
+        onPressed: onPressed,
         child: Text(
           text,
           style: const TextStyle(
@@ -174,42 +192,32 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeroSection(BuildContext context, bool isDesktop) {
+  Widget _buildHeroSection(BuildContext context, bool isDesktop, bool isMobile) {
     return Container(
       color: AppColors.offWhite,
       padding: EdgeInsets.symmetric(
-        horizontal: isDesktop ? 80 : 20,
-        vertical: 60,
+        horizontal: isMobile ? 16 : (isDesktop ? 80 : 20),
+        vertical: isMobile ? 32 : 60,
       ),
       child: isDesktop
           ? Row(
               children: [
-                Expanded(child: _buildHeroContent()),
+                Expanded(child: _buildHeroContent(isMobile)),
                 const SizedBox(width: 40),
-                Expanded(child: _buildHeroImage()),
+                Expanded(child: _buildHeroImage(isMobile)),
               ],
             )
           : Column(
               children: [
-                _buildHeroImage(),
-                const SizedBox(height: 40),
-                _buildHeroContent(),
+                _buildHeroImage(isMobile),
+                const SizedBox(height: 32),
+                _buildHeroContent(isMobile),
               ],
             ),
     );
   }
 
-  Widget _buildHeroContent() {
-    // Need context to access l10n, but better to pass it or use Builder.
-    // Since this is a method, we can use Builder or Consumer, or just pass context from parent.
-    // Changing method signature requires changing call site.
-    // Let's use a Builder to get context safely or rely on parent context availability if we change signature.
-    // Actually, looking at previous step, I can get l10n from context inside if I pass context or use Builder.
-    // But wait, the method signature in the file currently takes no arguments?
-    // Yes: Widget _buildHeroContent() {
-    // I need to change it to take context or use Builder.
-    // Let's use Builder which is safer for context access if needed, OR just change signature since I'm rewriting the method.
-    // I will use context from the build method where this is called.
+  Widget _buildHeroContent(bool isMobile) {
     return Builder(
       builder: (context) {
         final l10n = AppLocalizations.of(context);
@@ -224,18 +232,18 @@ class HomeScreen extends StatelessWidget {
               ),
               child: Text(
                 l10n?.bestInWestBengal ?? 'BEST IN WEST BENGAL',
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.primaryOrange,
                   fontWeight: FontWeight.bold,
-                  fontSize: 12,
+                  fontSize: isMobile ? 10 : 12,
                 ),
               ),
             ),
             const SizedBox(height: 16),
             RichText(
               text: TextSpan(
-                style: const TextStyle(
-                  fontSize: 48,
+                style: TextStyle(
+                  fontSize: isMobile ? 28 : 48,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textBlack,
                   height: 1.1,
@@ -244,10 +252,10 @@ class HomeScreen extends StatelessWidget {
                   TextSpan(
                     text:
                         l10n?.heroTitle ??
-                        'Exquisite Catering in\nDigha \u2013 ',
+                        'Premium Catering in\nDigha \u2013 ',
                   ),
                   TextSpan(
-                    text: l10n?.heroTitleHighlight ?? 'From Sea to\nPlate',
+                    text: l10n?.heroTitleHighlight ?? 'Finest Taste\nExperience',
                     style: const TextStyle(
                       color: AppColors.primaryOrange,
                       fontStyle: FontStyle.italic,
@@ -256,14 +264,16 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 16),
             Text(
               l10n?.heroDescription ??
-                  'Celebrate your special moments with the authentic soul of Bengal. We bring you the freshest catches from the Digha coast and traditional recipes passed down through generations.',
-              style: const TextStyle(fontSize: 16, color: AppColors.textGrey),
+                  'Celebrate your special moments with the authentic soul of Bengal. We bring you the finest local ingredients and traditional recipes passed down through generations.',
+              style: TextStyle(fontSize: isMobile ? 14 : 16, color: AppColors.textGrey),
             ),
-            const SizedBox(height: 32),
-            Row(
+            const SizedBox(height: 24),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
               children: [
                 ElevatedButton(
                   onPressed: () {
@@ -277,9 +287,9 @@ class HomeScreen extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primaryOrange,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 32,
-                      vertical: 16,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isMobile ? 20 : 32,
+                      vertical: isMobile ? 12 : 16,
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -287,15 +297,14 @@ class HomeScreen extends StatelessWidget {
                   ),
                   child: Text(l10n?.startBooking ?? 'Start Booking'),
                 ),
-                const SizedBox(width: 16),
                 OutlinedButton(
                   onPressed: () {},
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.primaryOrange,
                     side: const BorderSide(color: AppColors.primaryOrange),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 32,
-                      vertical: 16,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isMobile ? 20 : 32,
+                      vertical: isMobile ? 12 : 16,
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -305,23 +314,23 @@ class HomeScreen extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 40),
+            const SizedBox(height: 32),
             Row(
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       '500+',
                       style: TextStyle(
-                        fontSize: 24,
+                        fontSize: isMobile ? 20 : 24,
                         fontWeight: FontWeight.bold,
                         color: AppColors.textBlack,
                       ),
                     ),
                     Text(
                       l10n?.eventsCatered ?? 'Events Catered',
-                      style: const TextStyle(color: AppColors.textGrey),
+                      style: TextStyle(color: AppColors.textGrey, fontSize: isMobile ? 12 : 14),
                     ),
                   ],
                 ),
@@ -329,17 +338,17 @@ class HomeScreen extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       '4.9/5',
                       style: TextStyle(
-                        fontSize: 24,
+                        fontSize: isMobile ? 20 : 24,
                         fontWeight: FontWeight.bold,
                         color: AppColors.textBlack,
                       ),
                     ),
                     Text(
                       l10n?.customerRating ?? 'Customer Rating',
-                      style: const TextStyle(color: AppColors.textGrey),
+                      style: TextStyle(color: AppColors.textGrey, fontSize: isMobile ? 12 : 14),
                     ),
                   ],
                 ),
@@ -351,7 +360,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeroImage() {
+  Widget _buildHeroImage(bool isMobile) {
     return Builder(
       builder: (context) {
         final l10n = AppLocalizations.of(context);
@@ -359,7 +368,7 @@ class HomeScreen extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             Container(
-              height: 400,
+              height: isMobile ? 250 : 400,
               decoration: BoxDecoration(
                 color: Colors.grey[300],
                 borderRadius: BorderRadius.circular(20),
@@ -372,10 +381,11 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             Positioned(
-              bottom: 20,
-              left: 20,
+              bottom: 12,
+              left: 12,
+              right: isMobile ? 12 : null,
               child: Container(
-                padding: const EdgeInsets.all(12),
+                padding: EdgeInsets.all(isMobile ? 8 : 12),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(12),
@@ -388,35 +398,41 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
                 child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
-                      padding: const EdgeInsets.all(8),
+                      padding: EdgeInsets.all(isMobile ? 6 : 8),
                       decoration: const BoxDecoration(
                         color: AppColors.primaryOrange,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.store, color: Colors.white),
+                      child: Icon(Icons.store, color: Colors.white, size: isMobile ? 16 : 24),
                     ),
-                    const SizedBox(width: 12),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n?.freshToday ?? 'Fresh Today',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.textBlack,
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            l10n?.freshToday ?? 'Fresh Today',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.textBlack,
+                              fontSize: isMobile ? 12 : 14,
+                            ),
                           ),
-                        ),
-                        Text(
-                          l10n?.freshTodaySub ??
-                              'Daily catch from Digha Mohona',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: AppColors.textGrey,
+                          Text(
+                            l10n?.freshTodaySub ??
+                                'Daily catch from Digha Mohona',
+                            style: TextStyle(
+                              fontSize: isMobile ? 10 : 12,
+                              color: AppColors.textGrey,
+                            ),
+                            overflow: TextOverflow.ellipsis,
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -428,55 +444,92 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSpecialtiesSection(BuildContext context, bool isDesktop) {
+  Widget _buildSpecialtiesSection(BuildContext context, bool isDesktop, bool isMobile) {
     final l10n = AppLocalizations.of(context);
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: isDesktop ? 80 : 20,
-        vertical: 80,
+        horizontal: isMobile ? 16 : (isDesktop ? 80 : 20),
+        vertical: isMobile ? 40 : 80,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             l10n?.tasteTheHeritage ?? 'TASTE THE HERITAGE',
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.primaryOrange,
               fontWeight: FontWeight.bold,
               letterSpacing: 1.2,
+              fontSize: isMobile ? 12 : 14,
             ),
           ),
           const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                l10n?.culinarySpecialties ?? 'Our Culinary Specialties',
-                style: const TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textBlack,
-                ),
-              ),
-              TextButton(
-                onPressed: () {},
-                child: Row(
+          // Title row - wrap on mobile to prevent overflow
+          isMobile
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l10n?.exploreFullMenu ?? 'Explore Full Menu',
-                      style: const TextStyle(color: AppColors.primaryOrange),
+                      l10n?.culinarySpecialties ?? 'Our Culinary Specialties',
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textBlack,
+                      ),
                     ),
-                    const Icon(
-                      Icons.arrow_forward,
-                      size: 16,
-                      color: AppColors.primaryOrange,
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () {},
+                      style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            l10n?.exploreFullMenu ?? 'Explore Full Menu',
+                            style: const TextStyle(color: AppColors.primaryOrange),
+                          ),
+                          const Icon(
+                            Icons.arrow_forward,
+                            size: 16,
+                            color: AppColors.primaryOrange,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        l10n?.culinarySpecialties ?? 'Our Culinary Specialties',
+                        style: const TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textBlack,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: Row(
+                        children: [
+                          Text(
+                            l10n?.exploreFullMenu ?? 'Explore Full Menu',
+                            style: const TextStyle(color: AppColors.primaryOrange),
+                          ),
+                          const Icon(
+                            Icons.arrow_forward,
+                            size: 16,
+                            color: AppColors.primaryOrange,
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 40),
+          const SizedBox(height: 32),
           isDesktop
               ? Row(
                   children: [
@@ -576,22 +629,23 @@ class HomeScreen extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
             ),
-            // child: const Center(child: Text("Food Image")), // Removing text as we have real images now (or placeholders passed in)
           ),
           Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textBlack,
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textBlack,
+                        ),
                       ),
                     ),
                     Icon(icon, color: AppColors.primaryOrange, size: 20),
@@ -613,19 +667,31 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildWhyChooseUsSection(BuildContext context, bool isDesktop) {
+  Widget _buildTrackingSection(BuildContext context, bool isDesktop, bool isMobile) {
     final l10n = AppLocalizations.of(context);
-    return Padding(
+    return Container(
+      width: double.infinity,
       padding: EdgeInsets.symmetric(
-        horizontal: isDesktop ? 80 : 20,
-        vertical: 80,
+        horizontal: isMobile ? 16 : (isDesktop ? 80 : 20),
+        vertical: isMobile ? 40 : 80,
       ),
+      color: AppColors.offWhite,
       child: Column(
         children: [
           Text(
-            l10n?.whyChooseUsTitle ?? 'Why Choose Abhay Catering?',
-            style: const TextStyle(
-              fontSize: 32,
+            l10n?.seeMyBooking ?? 'TRACK YOUR ORDER',
+            style: TextStyle(
+              color: AppColors.primaryOrange,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1.2,
+              fontSize: isMobile ? 12 : 14,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l10n?.myBookings ?? 'Check Your Booking Status',
+            style: TextStyle(
+              fontSize: isMobile ? 24 : 32,
               fontWeight: FontWeight.bold,
               color: AppColors.textBlack,
             ),
@@ -633,12 +699,73 @@ class HomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            l10n?.whyChooseUsDesc ??
-                'We combine years of culinary expertise with a deep love for Digha\'s local flavors.',
-            style: const TextStyle(color: AppColors.textGrey, fontSize: 16),
+            l10n?.enterPhoneToTrack ?? 'Enter your phone number to track your reservation status.',
+            style: TextStyle(
+              color: AppColors.textGrey,
+              fontSize: isMobile ? 14 : 16,
+            ),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 60),
+          const SizedBox(height: 32),
+          ElevatedButton(
+            onPressed: () {
+              Get.to(() => const MyBookingsScreen());
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primaryOrange,
+              foregroundColor: Colors.white,
+              padding: EdgeInsets.symmetric(
+                horizontal: isMobile ? 32 : 48,
+                vertical: isMobile ? 16 : 20,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(30),
+              ),
+              elevation: 4,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.search),
+                const SizedBox(width: 8),
+                Text(
+                  l10n?.trackMyBooking ?? 'Track Booking',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildWhyChooseUsSection(BuildContext context, bool isDesktop, bool isMobile) {
+    final l10n = AppLocalizations.of(context);
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 16 : (isDesktop ? 80 : 20),
+        vertical: isMobile ? 40 : 80,
+      ),
+      child: Column(
+        children: [
+          Text(
+            l10n?.whyChooseUsTitle ?? 'Why Choose Abhay Catering?',
+            style: TextStyle(
+              fontSize: isMobile ? 24 : 32,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textBlack,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n?.whyChooseUsDesc ??
+                'We combine years of culinary expertise with a deep love for Digha\'s local flavors.',
+            style: TextStyle(color: AppColors.textGrey, fontSize: isMobile ? 14 : 16),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 40),
           isDesktop
               ? Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -669,85 +796,117 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ],
                 )
-              : // On mobile, maybe a 2x2 grid or single column
-                Column(
-                  children: [
-                    _featureItem(
-                      Icons.local_shipping,
-                      l10n?.feature1Title ?? 'Local Sourcing',
-                      l10n?.feature1Desc ??
-                          'Seafood sourced daily from Digha Mohona.',
+              : isMobile
+                  ? GridView.count(
+                      crossAxisCount: 2,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      mainAxisSpacing: 16,
+                      crossAxisSpacing: 16,
+                      childAspectRatio: 0.95,
+                      children: [
+                        _featureItem(
+                          Icons.local_shipping,
+                          l10n?.feature1Title ?? 'Local Sourcing',
+                          l10n?.feature1Desc ??
+                              'Seafood sourced daily from Digha Mohona.',
+                        ),
+                        _featureItem(
+                          Icons.verified_user,
+                          l10n?.feature2Title ?? 'Hygienic Prep',
+                          l10n?.feature2Desc ??
+                              'Strict adherence to safety standards.',
+                        ),
+                        _featureItem(
+                          Icons.settings,
+                          l10n?.feature3Title ?? 'Tailored Menus',
+                          l10n?.feature3Desc ??
+                              'Customize every dish to suit your taste.',
+                        ),
+                        _featureItem(
+                          Icons.people,
+                          l10n?.feature4Title ?? 'Expert Team',
+                          l10n?.feature4Desc ??
+                              'Experienced chefs and attentive servers.',
+                        ),
+                      ],
+                    )
+                  : Column(
+                      children: [
+                        _featureItem(
+                          Icons.local_shipping,
+                          l10n?.feature1Title ?? 'Local Sourcing',
+                          l10n?.feature1Desc ??
+                              'Seafood sourced daily from Digha Mohona.',
+                        ),
+                        const SizedBox(height: 30),
+                        _featureItem(
+                          Icons.verified_user,
+                          l10n?.feature2Title ?? 'Hygienic Prep',
+                          l10n?.feature2Desc ??
+                              'Strict adherence to safety standards.',
+                        ),
+                        const SizedBox(height: 30),
+                        _featureItem(
+                          Icons.settings,
+                          l10n?.feature3Title ?? 'Tailored Menus',
+                          l10n?.feature3Desc ??
+                              'Customize every dish to suit your taste.',
+                        ),
+                        const SizedBox(height: 30),
+                        _featureItem(
+                          Icons.people,
+                          l10n?.feature4Title ?? 'Expert Team',
+                          l10n?.feature4Desc ??
+                              'Experienced chefs and attentive servers.',
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 30),
-                    _featureItem(
-                      Icons.verified_user,
-                      l10n?.feature2Title ?? 'Hygienic Prep',
-                      l10n?.feature2Desc ??
-                          'Strict adherence to safety standards.',
-                    ),
-                    const SizedBox(height: 30),
-                    _featureItem(
-                      Icons.settings,
-                      l10n?.feature3Title ?? 'Tailored Menus',
-                      l10n?.feature3Desc ??
-                          'Customize every dish to suit your taste.',
-                    ),
-                    const SizedBox(height: 30),
-                    _featureItem(
-                      Icons.people,
-                      l10n?.feature4Title ?? 'Expert Team',
-                      l10n?.feature4Desc ??
-                          'Experienced chefs and attentive servers.',
-                    ),
-                  ],
-                ),
         ],
       ),
     );
   }
 
   Widget _featureItem(IconData icon, String title, String subtitle) {
-    return SizedBox(
-      width: 250,
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppColors.primaryOrange.withOpacity(0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: AppColors.primaryOrange, size: 32),
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: AppColors.primaryOrange.withOpacity(0.1),
+            shape: BoxShape.circle,
           ),
-          const SizedBox(height: 16),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: AppColors.textBlack,
-            ),
+          child: Icon(icon, color: AppColors.primaryOrange, size: 28),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: AppColors.textBlack,
           ),
-          const SizedBox(height: 8),
-          Text(
-            subtitle,
-            style: const TextStyle(color: AppColors.textGrey, fontSize: 14),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 6),
+        Text(
+          subtitle,
+          style: const TextStyle(color: AppColors.textGrey, fontSize: 13),
+          textAlign: TextAlign.center,
+        ),
+      ],
     );
   }
 
-  Widget _buildCTASection(BuildContext context, bool isDesktop) {
+  Widget _buildCTASection(BuildContext context, bool isDesktop, bool isMobile) {
     final l10n = AppLocalizations.of(context);
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: isDesktop ? 80 : 20,
-        vertical: 40,
+        horizontal: isMobile ? 16 : (isDesktop ? 80 : 20),
+        vertical: isMobile ? 20 : 40,
       ),
       child: Container(
-        padding: const EdgeInsets.all(40),
+        padding: EdgeInsets.all(isMobile ? 20 : 40),
         decoration: BoxDecoration(
           color: AppColors.primaryOrange,
           borderRadius: BorderRadius.circular(20),
@@ -755,42 +914,44 @@ class HomeScreen extends StatelessWidget {
         child: isDesktop
             ? Row(
                 children: [
-                  Expanded(flex: 3, child: _ctaContent(context, l10n)),
+                  Expanded(flex: 3, child: _ctaContent(context, l10n, isMobile)),
                   const SizedBox(width: 40),
-                  Expanded(flex: 2, child: _ctaImage()),
+                  Expanded(flex: 2, child: _ctaImage(isMobile)),
                 ],
               )
             : Column(
                 children: [
-                  _ctaContent(context, l10n),
-                  const SizedBox(height: 40),
-                  _ctaImage(),
+                  _ctaContent(context, l10n, isMobile),
+                  const SizedBox(height: 24),
+                  _ctaImage(isMobile),
                 ],
               ),
       ),
     );
   }
 
-  Widget _ctaContent(BuildContext context, AppLocalizations? l10n) {
+  Widget _ctaContent(BuildContext context, AppLocalizations? l10n, bool isMobile) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           l10n?.readyToPlan ?? 'Ready to host an unforgettable feast?',
-          style: const TextStyle(
-            fontSize: 36,
+          style: TextStyle(
+            fontSize: isMobile ? 22 : 36,
             fontWeight: FontWeight.bold,
             color: Colors.white,
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         Text(
           l10n?.readyToPlanDesc ??
               'Start your booking process today. Choose your menu, pick a date, and let us handle the magic of flavors.',
-          style: const TextStyle(color: Colors.white, fontSize: 16),
+          style: TextStyle(color: Colors.white, fontSize: isMobile ? 13 : 16),
         ),
-        const SizedBox(height: 32),
-        Row(
+        const SizedBox(height: 24),
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
           children: [
             ElevatedButton(
               onPressed: () {
@@ -804,9 +965,9 @@ class HomeScreen extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: AppColors.primaryOrange,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 32,
-                  vertical: 16,
+                padding: EdgeInsets.symmetric(
+                  horizontal: isMobile ? 20 : 32,
+                  vertical: isMobile ? 12 : 16,
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -814,7 +975,6 @@ class HomeScreen extends StatelessWidget {
               ),
               child: Text(l10n?.startBooking ?? 'Start Booking'),
             ),
-            const SizedBox(width: 24),
             TextButton.icon(
               onPressed: () {},
               icon: const Icon(Icons.call, color: Colors.white),
@@ -832,9 +992,9 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _ctaImage() {
+  Widget _ctaImage(bool isMobile) {
     return Container(
-      height: 300,
+      height: isMobile ? 180 : 300,
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
@@ -858,13 +1018,13 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildFooter(BuildContext context, bool isDesktop) {
+  Widget _buildFooter(BuildContext context, bool isDesktop, bool isMobile) {
     final l10n = AppLocalizations.of(context);
     return Container(
       color: AppColors.darkBackground,
       padding: EdgeInsets.symmetric(
-        horizontal: isDesktop ? 80 : 20,
-        vertical: 60,
+        horizontal: isMobile ? 16 : (isDesktop ? 80 : 20),
+        vertical: isMobile ? 32 : 60,
       ),
       child: Column(
         children: [
@@ -894,6 +1054,7 @@ class HomeScreen extends StatelessWidget {
                   ],
                 )
               : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _footerBrand(l10n),
                     const SizedBox(height: 30),
@@ -914,31 +1075,58 @@ class HomeScreen extends StatelessWidget {
                     _footerContact(l10n),
                   ],
                 ),
-          const SizedBox(height: 60),
+          const SizedBox(height: 40),
           const Divider(color: Colors.white24),
-          const SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                '© 2024 ${(l10n?.appTitle ?? 'Abhay Catering').toUpperCase()}. ${l10n?.rightsReserved ?? 'ALL RIGHTS RESERVED.'}',
-                style: const TextStyle(color: Colors.white38, fontSize: 10),
-              ),
-              Row(
-                children: [
-                  Text(
-                    l10n?.termsOfService ?? 'TERMS OF SERVICE',
-                    style: const TextStyle(color: Colors.white38, fontSize: 10),
-                  ),
-                  const SizedBox(width: 16),
-                  Text(
-                    l10n?.cookies ?? 'COOKIES',
-                    style: const TextStyle(color: Colors.white38, fontSize: 10),
-                  ),
-                ],
-              ),
-            ],
-          ),
+          const SizedBox(height: 16),
+          isMobile
+              ? Column(
+                  children: [
+                    Text(
+                      '© 2024 ${(l10n?.appTitle ?? 'Abhay Catering').toUpperCase()}. ${l10n?.rightsReserved ?? 'ALL RIGHTS RESERVED.'}',
+                      style: const TextStyle(color: Colors.white38, fontSize: 10),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          l10n?.termsOfService ?? 'TERMS OF SERVICE',
+                          style: const TextStyle(color: Colors.white38, fontSize: 10),
+                        ),
+                        const SizedBox(width: 16),
+                        Text(
+                          l10n?.cookies ?? 'COOKIES',
+                          style: const TextStyle(color: Colors.white38, fontSize: 10),
+                        ),
+                      ],
+                    ),
+                  ],
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        '© 2024 ${(l10n?.appTitle ?? 'Abhay Catering').toUpperCase()}. ${l10n?.rightsReserved ?? 'ALL RIGHTS RESERVED.'}',
+                        style: const TextStyle(color: Colors.white38, fontSize: 10),
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        Text(
+                          l10n?.termsOfService ?? 'TERMS OF SERVICE',
+                          style: const TextStyle(color: Colors.white38, fontSize: 10),
+                        ),
+                        const SizedBox(width: 16),
+                        Text(
+                          l10n?.cookies ?? 'COOKIES',
+                          style: const TextStyle(color: Colors.white38, fontSize: 10),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
         ],
       ),
     );
@@ -949,6 +1137,7 @@ class HomeScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Container(
               padding: const EdgeInsets.all(8),
@@ -956,12 +1145,14 @@ class HomeScreen extends StatelessWidget {
               child: const Icon(Icons.restaurant_menu, color: Colors.white),
             ),
             const SizedBox(width: 12),
-            Text(
-              l10n?.appTitle ?? 'Abhay Catering',
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 20,
+            Flexible(
+              child: Text(
+                l10n?.appTitle ?? 'Abhay Catering',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 20,
+                ),
               ),
             ),
           ],
@@ -977,7 +1168,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             _socialIcon(Icons.facebook),
             const SizedBox(width: 8),
-            _socialIcon(Icons.share), // Placeholder for other social
+            _socialIcon(Icons.share),
           ],
         ),
       ],
@@ -1044,7 +1235,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                l10n?.address ?? 'New Digha, West Bengal 721463',
+                l10n?.address ?? 'Mangalpur, Ramnagar, West Bengal',
                 style: const TextStyle(color: Colors.white70, fontSize: 14),
               ),
             ),
@@ -1055,9 +1246,12 @@ class HomeScreen extends StatelessWidget {
           children: [
             const Icon(Icons.email, color: AppColors.primaryOrange, size: 16),
             const SizedBox(width: 8),
-            Text(
-              l10n?.email ?? 'info@abhaycatering.com',
-              style: const TextStyle(color: Colors.white70, fontSize: 14),
+            Flexible(
+              child: Text(
+                l10n?.email ?? 'abhaycatering73@gmail.com',
+                style: const TextStyle(color: Colors.white70, fontSize: 14),
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),
@@ -1067,39 +1261,27 @@ class HomeScreen extends StatelessWidget {
             const Icon(Icons.phone, color: AppColors.primaryOrange, size: 16),
             const SizedBox(width: 8),
             Text(
-              l10n?.phone ?? '+91 987 654 3210',
+              l10n?.phone ?? '+91 8967613858',
               style: const TextStyle(color: Colors.white70, fontSize: 14),
             ),
           ],
+        ),
+        const SizedBox(height: 12),
+        InkWell(
+          onTap: () => WhatsAppService.launchGeneralInquiry(),
+          child: Row(
+            children: [
+              const Icon(Icons.chat, color: AppColors.primaryOrange, size: 16),
+              const SizedBox(width: 8),
+              Text(
+                l10n?.whatsapp ?? '+91 7364814984',
+                style: const TextStyle(color: Colors.white70, fontSize: 14),
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
 
-  // Helper methods for locale display
-  String _getFlag(String languageCode) {
-    switch (languageCode) {
-      case 'en':
-        return '🇬🇧';
-      case 'bn':
-        return '🇧🇩';
-      case 'hi':
-        return '🇮🇳';
-      default:
-        return '🌐';
-    }
-  }
-
-  String _getName(String languageCode) {
-    switch (languageCode) {
-      case 'en':
-        return 'English';
-      case 'bn':
-        return 'বাংলা';
-      case 'hi':
-        return 'हिंदी';
-      default:
-        return languageCode;
-    }
-  }
 }

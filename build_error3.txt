@@ -1,0 +1,192 @@
+﻿Compiling lib\main.dart for the Web...                          
+flutter : 'C:\Users\Abhoy' 
+is not recognized as an 
+internal or external 
+command,
+At line:1 char:1
++ flutter build web 
+--release --base-href "/" 
+2>&1 | Out-File -FilePath 
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: ('C:  
+  \Users\Abhoy...ternal    
+ command,:String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 
+operable program or batch 
+file.
+
+Building native assets for 
+package:objective_c failed.
+Compilation of hook 
+returned with exit code: 1.
+To reproduce run:
+C:\Users\Abhoy Mallik\flutt
+er\bin\cache\dart-sdk\bin\d
+art compile kernel --packag
+es=C:\flutter_work_dir\abho
+y_catering\.dart_tool\packa
+ge_config.json --output=C:\
+flutter_work_dir\abhoy_cate
+ring\.dart_tool\hooks_runne
+r\objective_c\6782ff62a0\ho
+ok.dill --depfile=C:\flutte
+r_work_dir\abhoy_catering\.
+dart_tool\hooks_runner\obje
+ctive_c\6782ff62a0\hook.dil
+l.d 'C:\Users\Abhoy Mallik\
+AppData\Local\Pub\Cache\hos
+ted\pub.dev\objective_c-9.3
+.0\hook\build.dart'
+stderr:
+'C:\Users\Abhoy' is not 
+recognized as an internal 
+or external command,
+operable program or batch 
+file.
+
+stdout:
+
+
+Wasm dry run succeeded. 
+Consider building and 
+testing your application 
+with the `--wasm` flag. 
+See docs for more info: htt
+ps://docs.flutter.dev/platf
+orm-integration/web/wasm
+Use --no-wasm-dry-run to 
+disable these warnings.
+Target dart_build failed: 
+Error: Building native 
+assets failed. See the 
+logs for more details.
+#0      throwToolExit (pack
+age:flutter_tools/src/base/
+common.dart:34:3)
+#1      _throwNativeAssetsB
+uildFailed (package:flutter
+_tools/src/isolated/native_
+assets/native_assets.dart:6
+54:3)
+#2      _build (package:flu
+tter_tools/src/isolated/nat
+ive_assets/native_assets.da
+rt:612:5)
+<asynchronous suspension>
+#3      _runDartHooks (pack
+age:flutter_tools/src/isola
+ted/native_assets/native_as
+sets.dart:534:37)
+<asynchronous suspension>
+#4      DartBuild.build (pa
+ckage:flutter_tools/src/bui
+ld_system/targets/native_as
+sets.dart:76:14)
+<asynchronous suspension>
+#5      _BuildInstance._inv
+okeInternal (package:flutte
+r_tools/src/build_system/bu
+ild_system.dart:937:9)
+<asynchronous suspension>
+#6      
+Future.wait.<anonymous 
+closure> (dart:async/future
+.dart:546:21)
+<asynchronous suspension>
+#7      _BuildInstance.invo
+keTarget (package:flutter_t
+ools/src/build_system/build
+_system.dart:875:32)
+<asynchronous suspension>
+#8      
+Future.wait.<anonymous 
+closure> (dart:async/future
+.dart:546:21)
+<asynchronous suspension>
+#9      _BuildInstance.invo
+keTarget (package:flutter_t
+ools/src/build_system/build
+_system.dart:875:32)
+<asynchronous suspension>
+#10     
+FlutterBuildSystem.build (p
+ackage:flutter_tools/src/bu
+ild_system/build_system.dar
+t:684:16)
+<asynchronous suspension>
+#11     
+WebBuilder.buildWeb (packag
+e:flutter_tools/src/web/com
+pile.dart:107:34)
+<asynchronous suspension>
+#12     
+BuildWebCommand.runCommand 
+(package:flutter_tools/src/
+commands/build_web.dart:300
+:5)
+<asynchronous suspension>
+#13     FlutterCommand.run.
+<anonymous closure> (packag
+e:flutter_tools/src/runner/
+flutter_command.dart:1590:2
+7)
+<asynchronous suspension>
+#14     
+AppContext.run.<anonymous 
+closure> (package:flutter_t
+ools/src/base/context.dart:
+154:19)
+<asynchronous suspension>
+#15     
+CommandRunner.runCommand (p
+ackage:args/command_runner.
+dart:212:13)
+<asynchronous suspension>
+#16     FlutterCommandRunne
+r.runCommand.<anonymous 
+closure> (package:flutter_t
+ools/src/runner/flutter_com
+mand_runner.dart:496:9)
+<asynchronous suspension>
+#17     
+AppContext.run.<anonymous 
+closure> (package:flutter_t
+ools/src/base/context.dart:
+154:19)
+<asynchronous suspension>
+#18     FlutterCommandRunne
+r.runCommand (package:flutt
+er_tools/src/runner/flutter
+_command_runner.dart:431:5)
+<asynchronous suspension>
+#19     FlutterCommandRunne
+r.run.<anonymous closure> (
+package:flutter_tools/src/r
+unner/flutter_command_runne
+r.dart:307:33)
+<asynchronous suspension>
+#20     run.<anonymous 
+closure>.<anonymous 
+closure> (package:flutter_t
+ools/runner.dart:104:11)
+<asynchronous suspension>
+#21     
+AppContext.run.<anonymous 
+closure> (package:flutter_t
+ools/src/base/context.dart:
+154:19)
+<asynchronous suspension>
+#22     main (package:flutt
+er_tools/executable.dart:10
+3:3)
+<asynchronous suspension>
+
+Compiling lib\main.dart for the Web...                             87.2s
+Error: Failed to compile 
+application for the Web.

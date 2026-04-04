@@ -1,62 +1,15 @@
 import 'package:flutter/material.dart';
-import '../services/auth_service.dart';
+import 'package:get/get.dart';
+import '../controllers/auth_controller.dart';
 import '../utils/app_colors.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
-}
-
-class _LoginScreenState extends State<LoginScreen> {
-  final AuthService _authService = AuthService();
-  bool _isLoading = false;
-
-  Future<void> _signInWithGoogle() async {
-    setState(() {
-      _isLoading = true;
-    });
-
-    try {
-      final userCredential = await _authService.signInWithGoogle();
-
-      if (userCredential != null && mounted) {
-        // Successfully signed in
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Welcome, ${userCredential.user?.displayName ?? "User"}!',
-            ),
-            backgroundColor: Colors.green,
-            duration: const Duration(seconds: 2),
-          ),
-        );
-
-        // Close the login screen
-        Navigator.pop(context, true);
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Sign in failed: ${e.toString()}'),
-            backgroundColor: Colors.red,
-            duration: const Duration(seconds: 3),
-          ),
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final AuthController authController = Get.find<AuthController>();
+
     return Scaffold(
       backgroundColor: AppColors.lightBackground,
       appBar: AppBar(
@@ -93,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               // Title
               const Text(
-                'Welcome to Abhoy Catering',
+                'Welcome to Abhay Catering',
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
@@ -114,36 +67,44 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 48),
 
               // Google Sign In Button
-              _isLoading
-                  ? const CircularProgressIndicator()
-                  : ElevatedButton.icon(
-                      onPressed: _signInWithGoogle,
-                      icon: const Icon(Icons.login, color: Colors.black87),
-                      label: const Text(
-                        'Sign in with Google',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: Colors.black87,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 16,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          side: BorderSide(
-                            color: Colors.grey.shade300,
-                            width: 1,
+              Obx(
+                () => authController.isLoading.value
+                    ? const CircularProgressIndicator()
+                    : ElevatedButton.icon(
+                        onPressed: () async {
+                          final success = await authController
+                              .signInWithGoogle();
+                          if (success) {
+                            Get.back(result: true);
+                          }
+                        },
+                        icon: const Icon(Icons.login, color: Colors.black87),
+                        label: const Text(
+                          'Sign in with Google',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                        elevation: 2,
-                        minimumSize: const Size(double.infinity, 56),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          foregroundColor: Colors.black87,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 16,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            side: BorderSide(
+                              color: Colors.grey.shade300,
+                              width: 1,
+                            ),
+                          ),
+                          elevation: 2,
+                          minimumSize: const Size(double.infinity, 56),
+                        ),
                       ),
-                    ),
+              ),
 
               const SizedBox(height: 24),
 
@@ -156,10 +117,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
               const SizedBox(height: 32),
 
-              // Continue without login (optional)
+              // Continue without login
               TextButton(
                 onPressed: () {
-                  Navigator.pop(context, false);
+                  Get.back(result: false);
                 },
                 child: const Text(
                   'Continue without login',

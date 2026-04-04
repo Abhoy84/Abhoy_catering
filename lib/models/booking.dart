@@ -7,8 +7,9 @@ class Booking {
   final Map<String, int> selectedMenuItems;
   final int guestCount;
   final DateTime eventDate;
-  final String serviceTime;
+  final String mealCategory; // breakfast, lunch, dinner
   final String venueAddress;
+  final String pincode;
   final DateTime createdAt;
   final String status; // pending, confirmed, cancelled
   final String? customerName;
@@ -22,8 +23,9 @@ class Booking {
     required this.selectedMenuItems,
     required this.guestCount,
     required this.eventDate,
-    required this.serviceTime,
+    required this.mealCategory,
     required this.venueAddress,
+    required this.pincode,
     required this.createdAt,
     this.status = 'pending',
     this.customerName,
@@ -40,8 +42,9 @@ class Booking {
       'selectedMenuItems': selectedMenuItems,
       'guestCount': guestCount,
       'eventDate': Timestamp.fromDate(eventDate),
-      'serviceTime': serviceTime,
+      'mealCategory': mealCategory,
       'venueAddress': venueAddress,
+      'pincode': pincode,
       'createdAt': Timestamp.fromDate(createdAt),
       'status': status,
       'customerName': customerName,
@@ -59,8 +62,9 @@ class Booking {
       selectedMenuItems: Map<String, int>.from(map['selectedMenuItems'] ?? {}),
       guestCount: map['guestCount'] ?? 0,
       eventDate: (map['eventDate'] as Timestamp).toDate(),
-      serviceTime: map['serviceTime'] ?? '',
+      mealCategory: map['mealCategory'] ?? '',
       venueAddress: map['venueAddress'] ?? '',
+      pincode: map['pincode'] ?? '',
       createdAt: (map['createdAt'] as Timestamp).toDate(),
       status: map['status'] ?? 'pending',
       customerName: map['customerName'],
@@ -77,8 +81,9 @@ class Booking {
     Map<String, int>? selectedMenuItems,
     int? guestCount,
     DateTime? eventDate,
-    String? serviceTime,
+    String? mealCategory,
     String? venueAddress,
+    String? pincode,
     DateTime? createdAt,
     String? status,
     String? customerName,
@@ -92,8 +97,9 @@ class Booking {
       selectedMenuItems: selectedMenuItems ?? this.selectedMenuItems,
       guestCount: guestCount ?? this.guestCount,
       eventDate: eventDate ?? this.eventDate,
-      serviceTime: serviceTime ?? this.serviceTime,
+      mealCategory: mealCategory ?? this.mealCategory,
       venueAddress: venueAddress ?? this.venueAddress,
+      pincode: pincode ?? this.pincode,
       createdAt: createdAt ?? this.createdAt,
       status: status ?? this.status,
       customerName: customerName ?? this.customerName,

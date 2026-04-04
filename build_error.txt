@@ -1,0 +1,299 @@
+﻿[   +6 ms] generated_plugin_registrant.dart not found. Skipping.
+[   +4 ms] Compiling lib\main.dart for the Web...
+[  +12 ms] Initializing file store
+[  +23 ms] Done initializing file store
+[ +123 ms] Skipping target: web_entrypoint
+[  +13 ms] Skipping target: gen_localizations
+[   +2 ms] invalidated build due to missing files: C:\flutter_work_dir\abhoy_catering\web\*\index.html, C:\flutter_work_dir\abhoy_catering\web\flutter_bootstrap.js
+[+2223 ms] Skipping target: dart2js
+[  +15 ms] web_templated_files: Starting due to {InvalidatedReasonKind.outputMissing: The following outputs were missing: C:\flutter_work_dir\abhoy_catering\build\web\*\index.html, InvalidatedReasonKind.inputMissing: The following inputs were missing: C:\flutter_work_dir\abhoy_catering\web\*\index.html,C:\flutter_work_dir\abhoy_catering\web\flutter_bootstrap.js}
+[   +5 ms] dart_build: Starting due to {}
+[   +6 ms] web_static_assets: Starting due to {InvalidatedReasonKind.outputMissing: The following outputs were missing: C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\flutter.js,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\canvaskit.js,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\canvaskit.js.symbols,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\canvaskit.wasm,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\chromium\canvaskit.js,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\chromium\canvaskit.js.symbols,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\chromium\canvaskit.wasm,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\skwasm.js,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\skwasm.js.symbols,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\skwasm.wasm,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\skwasm_heavy.js,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\skwasm_heavy.js.symbols,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\skwasm_heavy.wasm,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\wimp.js,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\wimp.js.symbols,C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\canvaskit\wimp.wasm}
+[+1626 ms] dart2wasm: Starting due to {}
+[  +44 ms] executing: C:\Users\Abhoy Mallik\flutter\bin\cache\dart-sdk\bin\dart.exe compile wasm --packages=C:\flutter_work_dir\abhoy_catering\.dart_tool\package_config.json --extra-compiler-option=--platform=C:\Users\Abhoy Mallik\flutter\bin\cache\flutter_web_sdk\kernel\dart2wasm_platform.dill -Ddart.vm.profile=false -Ddart.vm.product=true --extra-compiler-option=--delete-tostring-package-uri=dart:ui --extra-compiler-option=--delete-tostring-package-uri=package:flutter --extra-compiler-option=--import-shared-memory --extra-compiler-option=--shared-memory-max-pages=32768 -DFLUTTER_VERSION=3.41.5 -DFLUTTER_CHANNEL=stable -DFLUTTER_GIT_URL=https://github.com/flutter/flutter.git -DFLUTTER_FRAMEWORK_REVISION=2c9eb20739 -DFLUTTER_ENGINE_REVISION=052f31d115 -DFLUTTER_DART_VERSION=3.11.3 -DFLUTTER_WEB_USE_SKIA=false -DFLUTTER_WEB_USE_SKWASM=true -DFLUTTER_WEB_CANVASKIT_URL=https://www.gstatic.com/flutter-canvaskit/052f31d115eceda8cbff1b3481fcde4330c4ae12/ --extra-compiler-option=--depfile=C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\dart2wasm.d -O2 --strip-wasm --no-source-maps --minify --extra-compiler-option=--dry-run -o C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\main.dart.wasm C:\flutter_work_dir\abhoy_catering\.dart_tool\flutter_build\f0f6c94de04cd790e75994821330a1b5\main.dart
+[  +21 ms] web_static_assets: Complete
+[ +267 ms] web_templated_files: Complete
+flutter : [+141516 ms] 
+Wasm dry run succeeded. 
+Consider building and 
+testing your application 
+with the `--wasm` flag. 
+See docs for more info: htt
+ps://docs.flutter.dev/platf
+orm-integration/web/wasm
+At line:1 char:1
++ flutter build web 
+--release --base-href "/" 
+-v 2>&1 | Select-Object - 
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: ([+1  
+  41516 ms] Wa...ration/   
+ web/wasm:String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 
+[  +12 ms] Use 
+--no-wasm-dry-run to 
+disable these warnings.
+[  +28 ms] dart2wasm: Complete
+[  +23 ms] Persisting file store
+[  +50 ms] Done persisting file store
+[  +78 ms] Target 
+dart_build failed: Error: 
+Package(s) objective_c 
+require the dart assets 
+feature to be enabled.
+             Enable code 
+assets using `flutter 
+config 
+--enable-native-assets`.  
+Enable data assets using 
+`flutter config 
+--enable-dart-data-assets`.
+           #0      
+throwToolExit (package:flut
+ter_tools/src/base/common.d
+art:34:3)
+           #1      
+_hookRunRequired (package:f
+lutter_tools/src/isolated/n
+ative_assets/native_assets.
+dart:331:5)
+           <asynchronous 
+suspension>
+           #2      
+runFlutterSpecificHooks (pa
+ckage:flutter_tools/src/iso
+lated/native_assets/native_
+assets.dart:64:8)
+           <asynchronous 
+suspension>
+           #3      
+DartBuild.build (package:fl
+utter_tools/src/build_syste
+m/targets/native_assets.dar
+t:76:14)
+           <asynchronous 
+suspension>
+           #4      _BuildIn
+stance._invokeInternal (pac
+kage:flutter_tools/src/buil
+d_system/build_system.dart:
+937:9)
+           <asynchronous 
+suspension>
+           #5      
+Future.wait.<anonymous 
+closure> (dart:async/future
+.dart:546:21)
+           <asynchronous 
+suspension>
+           #6      _BuildIn
+stance.invokeTarget (packag
+e:flutter_tools/src/build_s
+ystem/build_system.dart:875
+:32)
+           <asynchronous 
+suspension>
+           #7      
+Future.wait.<anonymous 
+closure> (dart:async/future
+.dart:546:21)
+           <asynchronous 
+suspension>
+           #8      _BuildIn
+stance.invokeTarget (packag
+e:flutter_tools/src/build_s
+ystem/build_system.dart:875
+:32)
+           <asynchronous 
+suspension>
+           #9      
+FlutterBuildSystem.build (p
+ackage:flutter_tools/src/bu
+ild_system/build_system.dar
+t:684:16)
+           <asynchronous 
+suspension>
+           #10     
+WebBuilder.buildWeb (packag
+e:flutter_tools/src/web/com
+pile.dart:107:34)
+           <asynchronous 
+suspension>
+           #11     
+BuildWebCommand.runCommand 
+(package:flutter_tools/src/
+commands/build_web.dart:300
+:5)
+           <asynchronous 
+suspension>
+           #12     FlutterC
+ommand.run.<anonymous 
+closure> (package:flutter_t
+ools/src/runner/flutter_com
+mand.dart:1590:27)
+           <asynchronous 
+suspension>
+           #13     
+AppContext.run.<anonymous 
+closure> (package:flutter_t
+ools/src/base/context.dart:
+154:19)
+           <asynchronous 
+suspension>
+           #14     
+CommandRunner.runCommand (p
+ackage:args/command_runner.
+dart:212:13)
+           <asynchronous 
+suspension>
+           #15     FlutterC
+ommandRunner.runCommand.<an
+onymous closure> (package:f
+lutter_tools/src/runner/flu
+tter_command_runner.dart:49
+6:9)
+           <asynchronous 
+suspension>
+           #16     
+AppContext.run.<anonymous 
+closure> (package:flutter_t
+ools/src/base/context.dart:
+154:19)
+           <asynchronous 
+suspension>
+           #17     FlutterC
+ommandRunner.runCommand (pa
+ckage:flutter_tools/src/run
+ner/flutter_command_runner.
+dart:431:5)
+           <asynchronous 
+suspension>
+           #18     FlutterC
+ommandRunner.run.<anonymous
+ closure> (package:flutter_
+tools/src/runner/flutter_co
+mmand_runner.dart:307:33)
+           <asynchronous 
+suspension>
+           #19     
+run.<anonymous 
+closure>.<anonymous 
+closure> (package:flutter_t
+ools/runner.dart:104:11)
+           <asynchronous 
+suspension>
+           #20     
+AppContext.run.<anonymous 
+closure> (package:flutter_t
+ools/src/base/context.dart:
+154:19)
+           <asynchronous 
+suspension>
+           #21     main (pa
+ckage:flutter_tools/executa
+ble.dart:103:3)
+           <asynchronous 
+suspension>
+
+[  +18 ms] Compiling lib\main.dart for the Web... (completed in 146.1s)
+[   +1 ms] "flutter web" took 1,48,947ms.
+[ +302 ms] Error: Failed 
+to compile application for 
+the Web.
+[        ] 
+           #0      
+throwToolExit (package:flut
+ter_tools/src/base/common.d
+art:34:3)
+           #1      
+WebBuilder.buildWeb (packag
+e:flutter_tools/src/web/com
+pile.dart:152:7)
+           <asynchronous 
+suspension>
+           #2      
+BuildWebCommand.runCommand 
+(package:flutter_tools/src/
+commands/build_web.dart:300
+:5)
+           <asynchronous 
+suspension>
+           #3      FlutterC
+ommand.run.<anonymous 
+closure> (package:flutter_t
+ools/src/runner/flutter_com
+mand.dart:1590:27)
+           <asynchronous 
+suspension>
+           #4      
+AppContext.run.<anonymous 
+closure> (package:flutter_t
+ools/src/base/context.dart:
+154:19)
+           <asynchronous 
+suspension>
+           #5      
+CommandRunner.runCommand (p
+ackage:args/command_runner.
+dart:212:13)
+           <asynchronous 
+suspension>
+           #6      FlutterC
+ommandRunner.runCommand.<an
+onymous closure> (package:f
+lutter_tools/src/runner/flu
+tter_command_runner.dart:49
+6:9)
+           <asynchronous 
+suspension>
+           #7      
+AppContext.run.<anonymous 
+closure> (package:flutter_t
+ools/src/base/context.dart:
+154:19)
+           <asynchronous 
+suspension>
+           #8      FlutterC
+ommandRunner.runCommand (pa
+ckage:flutter_tools/src/run
+ner/flutter_command_runner.
+dart:431:5)
+           <asynchronous 
+suspension>
+           #9      FlutterC
+ommandRunner.run.<anonymous
+ closure> (package:flutter_
+tools/src/runner/flutter_co
+mmand_runner.dart:307:33)
+           <asynchronous 
+suspension>
+           #10     
+run.<anonymous 
+closure>.<anonymous 
+closure> (package:flutter_t
+ools/runner.dart:104:11)
+           <asynchronous 
+suspension>
+           #11     
+AppContext.run.<anonymous 
+closure> (package:flutter_t
+ools/src/base/context.dart:
+154:19)
+           <asynchronous 
+suspension>
+           #12     main (pa
+ckage:flutter_tools/executa
+ble.dart:103:3)
+           <asynchronous 
+suspension>
+
+
+[   +1 ms] Running 1 shutdown hook
+[   +8 ms] Shutdown hooks complete
+[ +268 ms] exiting with code 1

@@ -169,19 +169,19 @@ abstract class AppLocalizations {
   /// No description provided for @heroTitle.
   ///
   /// In en, this message translates to:
-  /// **'Exquisite Catering in\nDigha – '**
+  /// **'Premium Catering in\nDigha – '**
   String get heroTitle;
 
   /// No description provided for @heroTitleHighlight.
   ///
   /// In en, this message translates to:
-  /// **'From Sea to\nPlate'**
+  /// **'Finest Taste\nExperience'**
   String get heroTitleHighlight;
 
   /// No description provided for @heroDescription.
   ///
   /// In en, this message translates to:
-  /// **'Celebrate your special moments with the authentic soul of Bengal. We bring you the freshest catches from the Digha coast and traditional recipes passed down through generations.'**
+  /// **'Celebrate your special moments with the authentic soul of Bengal. We bring you the finest local ingredients and traditional recipes passed down through generations.'**
   String get heroDescription;
 
   /// No description provided for @startBooking.
@@ -361,19 +361,25 @@ abstract class AppLocalizations {
   /// No description provided for @address.
   ///
   /// In en, this message translates to:
-  /// **'New Digha, West Bengal, India'**
+  /// **'Mangalpur, Ramnagar, West Bengal'**
   String get address;
 
   /// No description provided for @phone.
   ///
   /// In en, this message translates to:
-  /// **'+91 98765 43210'**
+  /// **'+91 8967613858'**
   String get phone;
+
+  /// No description provided for @whatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'+91 7364814984'**
+  String get whatsapp;
 
   /// No description provided for @email.
   ///
   /// In en, this message translates to:
-  /// **'info@abhaycatering.com'**
+  /// **'abhaycatering73@gmail.com'**
   String get email;
 
   /// No description provided for @quickLinks.
@@ -526,6 +532,36 @@ abstract class AppLocalizations {
   /// **'(আংটি অনুষ্ঠান / रिंग)'**
   String get ringCeremonyBengali;
 
+  /// No description provided for @reception.
+  ///
+  /// In en, this message translates to:
+  /// **'Reception (Boubhat)'**
+  String get reception;
+
+  /// No description provided for @adyashraddha.
+  ///
+  /// In en, this message translates to:
+  /// **'Shraddha (Adyashraddha)'**
+  String get adyashraddha;
+
+  /// No description provided for @saadh.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Shower (Saadh)'**
+  String get saadh;
+
+  /// No description provided for @annaprashan.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice Ceremony (Annaprashan)'**
+  String get annaprashan;
+
+  /// No description provided for @batsorik.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Memorial (Batsorik)'**
+  String get batsorik;
+
   /// No description provided for @otherEvent.
   ///
   /// In en, this message translates to:
@@ -655,13 +691,13 @@ abstract class AppLocalizations {
   /// No description provided for @venueAddress.
   ///
   /// In en, this message translates to:
-  /// **'Venue Address in Digha'**
+  /// **'Address'**
   String get venueAddress;
 
   /// No description provided for @venueHint.
   ///
   /// In en, this message translates to:
-  /// **'Enter specific location (e.g., Near New Digha Sea Beach, Hotel Seashore Complex, or private residence in Old Digha)'**
+  /// **'Enter specific location (e.g., Near New Digha Beach, Hotel Complex, or private residence)'**
   String get venueHint;
 
   /// No description provided for @serviceArea.
@@ -1143,6 +1179,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Guest Count'**
   String get guestCount;
+
+  /// No description provided for @newBookingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW BOOKING'**
+  String get newBookingLabel;
+
+  /// No description provided for @newBookingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Your Catering'**
+  String get newBookingTitle;
+
+  /// No description provided for @newBookingHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in Your Details'**
+  String get newBookingHeading;
+
+  /// No description provided for @newBookingSubheading.
+  ///
+  /// In en, this message translates to:
+  /// **'Please provide your information to book our catering service.'**
+  String get newBookingSubheading;
+
+  /// No description provided for @personalInfoSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Information'**
+  String get personalInfoSection;
+
+  /// No description provided for @eventDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Details'**
+  String get eventDetailsSection;
+
+  /// No description provided for @fullNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullNameLabel;
+
+  /// No description provided for @fullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name'**
+  String get fullNameHint;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailLabel;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address'**
+  String get emailHint;
+
+  /// No description provided for @mobileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Number'**
+  String get mobileLabel;
+
+  /// No description provided for @mobileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your mobile number'**
+  String get mobileHint;
+
+  /// No description provided for @eventTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Type'**
+  String get eventTypeLabel;
+
+  /// No description provided for @selectEventTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an event type'**
+  String get selectEventTypeHint;
+
+  /// No description provided for @serviceTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Type'**
+  String get serviceTypeLabel;
+
+  /// No description provided for @selectServiceTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a service type'**
+  String get selectServiceTypeHint;
+
+  /// No description provided for @eventDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Date'**
+  String get eventDateLabel;
+
+  /// No description provided for @selectDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select event date'**
+  String get selectDateHint;
+
+  /// No description provided for @submitBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Booking'**
+  String get submitBooking;
+
+  /// No description provided for @mealTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal Category'**
+  String get mealTypeLabel;
+
+  /// No description provided for @breakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get breakfast;
+
+  /// No description provided for @lunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch'**
+  String get lunch;
+
+  /// No description provided for @dinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner'**
+  String get dinner;
+
+  /// No description provided for @selectMealTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a meal category'**
+  String get selectMealTypeHint;
+
+  /// No description provided for @allFieldsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'All fields are required to submit your booking'**
+  String get allFieldsRequired;
+
+  /// No description provided for @myBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'My Bookings'**
+  String get myBookings;
+
+  /// No description provided for @trackMyBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Track My Booking'**
+  String get trackMyBooking;
+
+  /// No description provided for @seeMyBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'See My Booking'**
+  String get seeMyBooking;
+
+  /// No description provided for @enterPhoneToTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number to track your reservation status.'**
+  String get enterPhoneToTrack;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneLabel;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 9876543210'**
+  String get phoneHint;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @noBookingsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings found for this number.'**
+  String get noBookingsFound;
+
+  /// No description provided for @bookingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking Status'**
+  String get bookingStatus;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get statusPending;
+
+  /// No description provided for @statusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get statusConfirmed;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusCancelled;
 }
 
 class _AppLocalizationsDelegate

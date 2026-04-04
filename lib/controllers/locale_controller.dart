@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 class LocaleController extends GetxController {
   // Reactive locale
-  final Rx<Locale> _locale = const Locale('en').obs;
+  final Rx<Locale> _locale = const Locale('bn').obs;
 
   // Getter
   Locale get locale => _locale.value;
@@ -18,7 +18,10 @@ class LocaleController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // Initialize with system locale if supported
+    // Default is already Bengali.
+    // If you want to enable auto-detection from device settings 
+    // uncomment the following block:
+    /*
     final systemLocale = Get.deviceLocale;
     if (systemLocale != null &&
         supportedLocales.any(
@@ -26,6 +29,7 @@ class LocaleController extends GetxController {
         )) {
       _locale.value = Locale(systemLocale.languageCode);
     }
+    */
   }
 
   // Set locale
@@ -47,7 +51,7 @@ class LocaleController extends GetxController {
   void setLanguage(String languageCode) {
     final locale = supportedLocales.firstWhere(
       (l) => l.languageCode == languageCode,
-      orElse: () => const Locale('en'),
+      orElse: () => const Locale('bn'),
     );
     setLocale(locale);
   }

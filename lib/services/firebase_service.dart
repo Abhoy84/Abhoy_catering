@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import '../models/booking.dart';
@@ -38,146 +38,78 @@ class FirebaseService {
     }
   }
 
-  // Get all bookings (for admin)
-  Stream<List<Booking>> getAllBookings() {
-    return bookingsCollection
-        .orderBy('createdAt', descending: true)
-        .snapshots()
-        .map((snapshot) {
-          return snapshot.docs.map((doc) {
-            return Booking.fromMap(doc.data() as Map<String, dynamic>, doc.id);
-          }).toList();
-        });
-  }
-
-  // Get bookings by status
-  Stream<List<Booking>> getBookingsByStatus(String status) {
-    return bookingsCollection
-        .where('status', isEqualTo: status)
-        .orderBy('createdAt', descending: true)
-        .snapshots()
-        .map((snapshot) {
-          return snapshot.docs.map((doc) {
-            return Booking.fromMap(doc.data() as Map<String, dynamic>, doc.id);
-          }).toList();
-        });
-  }
-
   // Get bookings by phone number (for customer to view their bookings)
   Stream<List<Booking>> getBookingsByPhone(String phoneNumber) {
+    // We remove .orderBy to avoid needing a Firebase Composite Index
     return bookingsCollection
         .where('customerPhone', isEqualTo: phoneNumber)
-        .orderBy('createdAt', descending: true)
         .snapshots()
         .map((snapshot) {
-          return snapshot.docs.map((doc) {
-            return Booking.fromMap(doc.data() as Map<String, dynamic>, doc.id);
-          }).toList();
-        });
-  }
-
-  // Update booking status
-  Future<void> updateBookingStatus(String bookingId, String status) async {
-    try {
-      await bookingsCollection.doc(bookingId).update({'status': status});
-    } catch (e) {
-      throw Exception('Failed to update booking status: $e');
-    }
-  }
-
-  // Update entire booking
-  Future<void> updateBooking(String bookingId, Booking booking) async {
-    try {
-      await bookingsCollection.doc(bookingId).update(booking.toMap());
-    } catch (e) {
-      throw Exception('Failed to update booking: $e');
-    }
-  }
-
-  // Delete booking
-  Future<void> deleteBooking(String bookingId) async {
-    try {
-      await bookingsCollection.doc(bookingId).delete();
-    } catch (e) {
-      throw Exception('Failed to delete booking: $e');
-    }
-  }
-
-  // Get bookings for a specific date range
-  Future<List<Booking>> getBookingsByDateRange(
-    DateTime startDate,
-    DateTime endDate,
-  ) async {
-    try {
-      QuerySnapshot snapshot = await bookingsCollection
-          .where(
-            'eventDate',
-            isGreaterThanOrEqualTo: Timestamp.fromDate(startDate),
-          )
-          .where('eventDate', isLessThanOrEqualTo: Timestamp.fromDate(endDate))
-          .orderBy('eventDate')
-          .get();
-
-      return snapshot.docs.map((doc) {
+      final bookings = snapshot.docs.map((doc) {
         return Booking.fromMap(doc.data() as Map<String, dynamic>, doc.id);
       }).toList();
-    } catch (e) {
-      throw Exception('Failed to get bookings by date range: $e');
-    }
+      // Sort locally
+      bookings.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      return bookings;
+    });
   }
 
-  // Get booking statistics
-  Future<Map<String, int>> getBookingStats() async {
+  // Check if a booking already exists for the same email, date, and meal category
+  Future<bool> checkExistingBooking({
+    required String email,
+    required DateTime date,
+    required String mealCategory,
+  }) async {
     try {
-      QuerySnapshot allBookings = await bookingsCollection.get();
-      QuerySnapshot pendingBookings = await bookingsCollection
-          .where('status', isEqualTo: 'pending')
-          .get();
-      QuerySnapshot confirmedBookings = await bookingsCollection
-          .where('status', isEqualTo: 'confirmed')
-          .get();
-      QuerySnapshot cancelledBookings = await bookingsCollection
-          .where('status', isEqualTo: 'cancelled')
+      // Create start and end of the day for date comparison
+      final startOfDay = DateTime(date.year, date.month, date.day);
+      final endOfDay = DateTime(date.year, date.month, date.day, 23, 59, 59);
+
+      // We only query by email to avoid needing a complex composite index.
+      // Filtering happens locally in Dart.
+      final querySnapshot = await bookingsCollection
+          .where('customerEmail', isEqualTo: email)
           .get();
 
-      return {
-        'total': allBookings.docs.length,
-        'pending': pendingBookings.docs.length,
-        'confirmed': confirmedBookings.docs.length,
-        'cancelled': cancelledBookings.docs.length,
-      };
-    } catch (e) {
-      throw Exception('Failed to get booking stats: $e');
-    }
-  }
-
-  // Search bookings by customer name or phone
-  Future<List<Booking>> searchBookings(String query) async {
-    try {
-      // Note: Firestore doesn't support full-text search natively
-      // This is a simple implementation that searches by exact phone match
-      // For better search, consider using Algolia or similar service
-      QuerySnapshot snapshot = await bookingsCollection
-          .where('customerPhone', isEqualTo: query)
-          .get();
-
-      if (snapshot.docs.isEmpty) {
-        // Try searching by name
-        snapshot = await bookingsCollection
-            .where('customerName', isEqualTo: query)
-            .get();
+      for (var doc in querySnapshot.docs) {
+        final data = doc.data() as Map<String, dynamic>;
+        final String? docMeal = data['mealCategory']?.toString();
+        final Timestamp? docDateStamp = data['eventDate'] as Timestamp?;
+        
+        if (docMeal == mealCategory && docDateStamp != null) {
+          final docDate = docDateStamp.toDate();
+          if (docDate.isAfter(startOfDay.subtract(const Duration(seconds: 1))) && 
+              docDate.isBefore(endOfDay.add(const Duration(seconds: 1)))) {
+            return true;
+          }
+        }
       }
+      return false;
+    } catch (e) {
+      print('Error checking existing booking: $e');
+      return false; // Fail open or closed based on preference, here failing open mostly
+    }
+  }
 
-      return snapshot.docs.map((doc) {
+  // Get bookings by email (for customer to view their bookings)
+  Stream<List<Booking>> getBookingsByEmail(String email) {
+    // We remove .orderBy to avoid needing a Firebase Composite Index
+    return bookingsCollection
+        .where('customerEmail', isEqualTo: email)
+        .snapshots()
+        .map((snapshot) {
+      final bookings = snapshot.docs.map((doc) {
         return Booking.fromMap(doc.data() as Map<String, dynamic>, doc.id);
       }).toList();
-    } catch (e) {
-      throw Exception('Failed to search bookings: $e');
-    }
+      // Sort locally
+      bookings.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      return bookings;
+    });
   }
 
   // MARK: - Storage
-  Future<String> uploadImage(File file, String path) async {
+  /*
+  Future<String> uploadImage(dynamic file, String path) async {
     try {
       Reference ref = _storage.ref().child(path);
       UploadTask uploadTask = ref.putFile(file);
@@ -187,36 +119,9 @@ class FirebaseService {
       throw Exception('Failed to upload image: $e');
     }
   }
+  */
 
   // MARK: - Menu Items
-
-  // Create a new menu item
-  Future<String> addMenuItem(MenuItem item) async {
-    try {
-      DocumentReference docRef = await menuItemsCollection.add(item.toMap());
-      return docRef.id;
-    } catch (e) {
-      throw Exception('Failed to add menu item: $e');
-    }
-  }
-
-  // Update a menu item
-  Future<void> updateMenuItem(MenuItem item) async {
-    try {
-      await menuItemsCollection.doc(item.id).update(item.toMap());
-    } catch (e) {
-      throw Exception('Failed to update menu item: $e');
-    }
-  }
-
-  // Delete a menu item
-  Future<void> deleteMenuItem(String id) async {
-    try {
-      await menuItemsCollection.doc(id).delete();
-    } catch (e) {
-      throw Exception('Failed to delete menu item: $e');
-    }
-  }
 
   // Get all menu items
   Stream<List<MenuItem>> getMenuItems() {

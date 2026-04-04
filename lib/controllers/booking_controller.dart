@@ -1,8 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:uuid/uuid.dart';
+import 'package:intl/intl.dart';
 import '../models/booking.dart';
 import '../services/firebase_service.dart';
+import '../services/email_service.dart';
 import 'auth_controller.dart';
 
 class BookingController extends GetxController {
@@ -14,34 +17,9 @@ class BookingController extends GetxController {
   final RxString errorMessage = ''.obs;
   final Rx<Booking?> currentBooking = Rx<Booking?>(null);
 
-  // Admin: All bookings list
-  final RxList<Booking> allBookings = <Booking>[].obs;
-  final RxList<Booking> filteredBookings = <Booking>[].obs;
-
   @override
   void onInit() {
-    super.onInit();
-    // Only bind if user is admin?
-    // Ideally we should check role, but for now we bind it.
-    // Or we can lazy load it.
-    // Let's lazy load it in a separate method or init.
-  }
-
-  void initAdmin() {
-    allBookings.bindStream(_firebaseService.getAllBookings());
-    ever(allBookings, (_) {
-      filteredBookings.value = allBookings;
-    });
-  }
-
-  void filterBookings(String status) {
-    if (status == 'All Bookings') {
-      filteredBookings.value = allBookings;
-    } else {
-      filteredBookings.value = allBookings
-          .where((b) => b.status.toLowerCase() == status.toLowerCase())
-          .toList();
-    }
+    // Initialize streams if needed
   }
 
   // Submit booking
@@ -51,8 +29,12 @@ class BookingController extends GetxController {
     required Map<String, int> selectedMenuItems,
     required int guestCount,
     required DateTime eventDate,
-    required String serviceTime,
+    required String mealCategory,
     required String venueAddress,
+    required String pincode,
+    required String customerName,
+    required String customerPhone,
+    required String customerEmail,
   }) async {
     try {
       isSubmitting.value = true;
@@ -63,6 +45,27 @@ class BookingController extends GetxController {
         Firebase.app();
       } catch (e) {
         throw Exception('Firebase is not initialized. Please restart the app.');
+      }
+
+      if (customerEmail.isNotEmpty) {
+        final exists = await _firebaseService.checkExistingBooking(
+          email: customerEmail,
+          date: eventDate,
+          mealCategory: mealCategory,
+        );
+
+        if (exists) {
+          Get.snackbar(
+            'Already Booked',
+            'A booking already exists for $customerEmail on this day for $mealCategory.',
+            snackPosition: SnackPosition.BOTTOM,
+            backgroundColor: Colors.red.shade700,
+            colorText: Colors.white,
+            duration: const Duration(seconds: 4),
+          );
+          isSubmitting.value = false;
+          return false;
+        }
       }
 
       // Generate unique booking ID
@@ -77,15 +80,17 @@ class BookingController extends GetxController {
         selectedMenuItems: selectedMenuItems,
         guestCount: guestCount,
         eventDate: eventDate,
-        serviceTime: serviceTime,
+        mealCategory: mealCategory,
         venueAddress: venueAddress,
+        pincode: pincode,
         createdAt: DateTime.now(),
         status: 'pending',
-        customerName: _authController.userName,
-        customerEmail: _authController.userEmail,
+        customerName: customerName,
+        customerPhone: customerPhone,
+        customerEmail: customerEmail,
       );
 
-      print('📝 Creating booking: $bookingId for ${_authController.userName}');
+      print('📝 Creating booking: $bookingId for $customerName');
 
       // Save to Firebase
       await _firebaseService.createBooking(booking);
@@ -95,13 +100,41 @@ class BookingController extends GetxController {
       // Store current booking
       currentBooking.value = booking;
 
-      // Show success message
-      Get.snackbar(
-        'Success',
-        'Booking saved successfully!',
-        snackPosition: SnackPosition.BOTTOM,
-        duration: const Duration(seconds: 3),
+      // 📧 Send Emails
+      final dateFormatted = DateFormat('dd MMMM, yyyy').format(eventDate);
+      final emailSent = await EmailService.sendBookingEmails(
+        customerName: customerName,
+        customerEmail: customerEmail,
+        mobile: customerPhone,
+        eventType: eventType,
+        serviceType: serviceType,
+        eventDate: dateFormatted,
+        mealType: mealCategory,
+        venueAddress: venueAddress,
+        pincode: pincode,
+        guestCount: guestCount.toString(),
       );
+
+      // Show success message
+      if (emailSent) {
+        Get.snackbar(
+          '✅ Success',
+          'Booking saved and confirmation emails sent!',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.green.shade600,
+          colorText: Colors.white,
+          duration: const Duration(seconds: 4),
+        );
+      } else {
+        Get.snackbar(
+          '⚠️ Booking Saved',
+          'Booking recorded but emails could not be sent.',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.orange.shade700,
+          colorText: Colors.white,
+          duration: const Duration(seconds: 4),
+        );
+      }
 
       return true;
     } catch (e) {
@@ -122,24 +155,20 @@ class BookingController extends GetxController {
     }
   }
 
-  // Get user's bookings
+  // Get logged-in user's bookings (by email)
   Stream<List<Booking>> getUserBookings() {
     if (_authController.userEmail != null) {
-      return _firebaseService.getBookingsByPhone(_authController.userEmail!);
+      return _firebaseService.getBookingsByEmail(_authController.userEmail!);
     }
     return Stream.value([]);
   }
 
-  void clearCurrentBooking() {
-    currentBooking.value = null;
+  // Get bookings by phone number search
+  Stream<List<Booking>> getBookingsByPhoneNumber(String phoneNumber) {
+    return _firebaseService.getBookingsByPhone(phoneNumber);
   }
 
-  Future<void> updateBookingStatus(String id, String status) async {
-    try {
-      await _firebaseService.updateBookingStatus(id, status);
-      Get.snackbar('Success', 'Booking status updated to $status');
-    } catch (e) {
-      Get.snackbar('Error', 'Failed to update booking status: $e');
-    }
+  void clearCurrentBooking() {
+    currentBooking.value = null;
   }
 }

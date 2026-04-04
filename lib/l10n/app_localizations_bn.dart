@@ -42,14 +42,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get bestInWestBengal => 'পশ্চিমবঙ্গের সেরা';
 
   @override
-  String get heroTitle => 'দিঘায় অপূর্ব ক্যাটারিং\n – ';
+  String get heroTitle => 'দিঘার প্রিমিয়াম\nক্যাটারিং – ';
 
   @override
-  String get heroTitleHighlight => 'সমুদ্র থেকে\nপাতে';
+  String get heroTitleHighlight => 'সেরা স্বাদের\nঅনন্য অভিজ্ঞতা';
 
   @override
   String get heroDescription =>
-      'বাংলার খাঁটি স্বাদের সাথে আপনার বিশেষ মুহূর্তগুলো উদযাপন করুন। আমরা দিঘা উপকূলের তাজা মাছ এবং প্রজন্মের পর প্রজন্ম ধরে চলে আসা ঐতিহ্যবাহী রেসিপি নিয়ে আসি।';
+      'বাংলার খাঁটি স্বাদের সাথে আপনার বিশেষ মুহূর্তগুলো উদযাপন করুন। আমরা শ্রেষ্ঠ স্থানীয় উপকরণ এবং প্রজন্মের পর প্রজন্ম ধরে চলে আসা ঐতিহ্যবাহী রেসিপি নিয়ে আসি।';
 
   @override
   String get startBooking => 'বুকিং শুরু করুন';
@@ -144,13 +144,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get contactUs => 'যোগাযোগ করুন';
 
   @override
-  String get address => 'নিউ দিঘা, পশ্চিমবঙ্গ, ভারত';
+  String get address => 'মঙ্গলপুর, রামনগর, পশ্চিমবঙ্গ';
 
   @override
-  String get phone => '+৯১ ৯৮৭৬৫ ৪৩২১০';
+  String get phone => '+91 8967613858';
 
   @override
-  String get email => 'info@abhaycatering.com';
+  String get whatsapp => '+91 7364814984';
+
+  @override
+  String get email => 'abhaycatering73@gmail.com';
 
   @override
   String get quickLinks => 'দ্রুত লিঙ্ক';
@@ -230,6 +233,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get ringCeremonyBengali => '(আংটি অনুষ্ঠান / रिंग)';
 
   @override
+  String get reception => 'বউভাত (Reception)';
+
+  @override
+  String get adyashraddha => 'আদ্যশ্রাদ্ধ (Adyashraddha)';
+
+  @override
+  String get saadh => 'সাধ ভক্ষণ (Saadh)';
+
+  @override
+  String get annaprashan => 'অন্নপ্রাশন (Annaprashan)';
+
+  @override
+  String get batsorik => 'বাৎসরিক (Batsorik)';
+
+  @override
   String get otherEvent => 'অন্যান্য অনুষ্ঠান';
 
   @override
@@ -298,11 +316,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get serviceTime => 'সেবার সময়';
 
   @override
-  String get venueAddress => 'দিঘায় ভেনিউ ঠিকানা';
+  String get venueAddress => 'ঠিকানা';
 
   @override
   String get venueHint =>
-      'নির্দিষ্ট অবস্থান লিখুন (যেমন: নিউ দিঘা সমুদ্র সৈকতের কাছে, হোটেল সিশোর কমপ্লেক্স, বা ওল্ড দিঘায় ব্যক্তিগত বাসভবন)';
+      'বিস্তারিত ঠিকানা লিখুন (যেমন: নিউ দিঘা বিচের কাছে, হোটেল কমপ্লেক্স বা বাড়ির সঠিক অবস্থান)';
 
   @override
   String get serviceArea =>
@@ -561,4 +579,118 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get guestCount => 'অতিথি সংখ্যা';
+
+  @override
+  String get newBookingLabel => 'নতুন বুকিং';
+
+  @override
+  String get newBookingTitle => 'আপনার ক্যাটারিং বুক করুন';
+
+  @override
+  String get newBookingHeading => 'আপনার বিবরণ পূরণ করুন';
+
+  @override
+  String get newBookingSubheading =>
+      'আমাদের ক্যাটারিং সেবা বুক করতে আপনার তথ্য প্রদান করুন।';
+
+  @override
+  String get personalInfoSection => 'ব্যক্তিগত তথ্য';
+
+  @override
+  String get eventDetailsSection => 'ইভেন্টের বিবরণ';
+
+  @override
+  String get fullNameLabel => 'পূর্ণ নাম';
+
+  @override
+  String get fullNameHint => 'আপনার পূর্ণ নাম লিখুন';
+
+  @override
+  String get emailLabel => 'ইমেইল ঠিকানা';
+
+  @override
+  String get emailHint => 'আপনার ইমেইল ঠিকানা লিখুন';
+
+  @override
+  String get mobileLabel => 'মোবাইল নম্বর';
+
+  @override
+  String get mobileHint => 'আপনার মোবাইল নম্বর লিখুন';
+
+  @override
+  String get eventTypeLabel => 'ইভেন্টের ধরন';
+
+  @override
+  String get selectEventTypeHint => 'একটি ইভেন্টের ধরন নির্বাচন করুন';
+
+  @override
+  String get serviceTypeLabel => 'সেবার ধরন';
+
+  @override
+  String get selectServiceTypeHint => 'একটি সেবার ধরন নির্বাচন করুন';
+
+  @override
+  String get eventDateLabel => 'ইভেন্টের তারিখ';
+
+  @override
+  String get selectDateHint => 'ইভেন্টের তারিখ নির্বাচন করুন';
+
+  @override
+  String get submitBooking => 'বুকিং জমা দিন';
+
+  @override
+  String get mealTypeLabel => 'খাবারের ধরণ';
+
+  @override
+  String get breakfast => 'প্রাতঃরাশ';
+
+  @override
+  String get lunch => 'মধ্যাহ্নভোজন';
+
+  @override
+  String get dinner => 'রাতের খাবার';
+
+  @override
+  String get selectMealTypeHint => 'খাবারের ধরণ নির্বাচন করুন';
+
+  @override
+  String get allFieldsRequired =>
+      'আপনার বুকিং জমা দিতে সমস্ত ক্ষেত্র পূরণ করা আবশ্যক';
+
+  @override
+  String get myBookings => 'আমার বুকিং';
+
+  @override
+  String get trackMyBooking => 'আমার বুকিং ট্র্যাক করুন';
+
+  @override
+  String get seeMyBooking => 'আমার বুকিং দেখুন';
+
+  @override
+  String get enterPhoneToTrack =>
+      'আপনার বুকিংয়ের স্থিতি জানতে আপনার মোবাইল নম্বর লিখুন।';
+
+  @override
+  String get phoneLabel => 'ফোন নম্বর';
+
+  @override
+  String get phoneHint => 'যেমন ৯৮৭৬৫৪৩২১০';
+
+  @override
+  String get search => 'খুঁজুন';
+
+  @override
+  String get noBookingsFound => 'এই নম্বরে কোনো বুকিং পাওয়া যায়নি।';
+
+  @override
+  String get bookingStatus => 'বুকিংয়ের স্থিতি';
+
+  @override
+  String get statusPending => 'অপেক্ষমান';
+
+  @override
+  String get statusConfirmed => 'নিশ্চিত';
+
+  @override
+  String get statusCancelled => 'বাতিল';
 }

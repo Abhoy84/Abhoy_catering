@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abhoy_catering/l10n/app_localizations.dart';
 import '../utils/app_colors.dart';
-import '../controllers/auth_controller.dart';
 import '../controllers/booking_controller.dart';
 import 'confirmation_screen.dart';
 
@@ -12,8 +11,13 @@ class ReviewScreen extends StatelessWidget {
   final Map<String, int> selectedMenuItems;
   final int guestCount;
   final DateTime eventDate;
-  final String serviceTime;
+  final String mealCategory;
   final String venueAddress;
+  final String pincode;
+
+  final String customerName;
+  final String customerPhone;
+  final String customerEmail;
 
   const ReviewScreen({
     super.key,
@@ -22,24 +26,18 @@ class ReviewScreen extends StatelessWidget {
     required this.selectedMenuItems,
     required this.guestCount,
     required this.eventDate,
-    required this.serviceTime,
+    required this.mealCategory,
     required this.venueAddress,
+    required this.pincode,
+    required this.customerName,
+    required this.customerPhone,
+    required this.customerEmail,
   });
 
   Future<void> _submitBooking() async {
-    final authController = Get.find<AuthController>();
     final bookingController = Get.find<BookingController>();
 
-    // Check if user is signed in
-    if (!authController.isSignedIn) {
-      // Show login dialog
-      final result = await _showLoginDialog();
-
-      // If user didn't sign in, return
-      if (result != true || !authController.isSignedIn) {
-        return;
-      }
-    }
+    // Submit booking directly without requiring sign-in
 
     // Submit booking
     final success = await bookingController.submitBooking(
@@ -48,8 +46,12 @@ class ReviewScreen extends StatelessWidget {
       selectedMenuItems: selectedMenuItems,
       guestCount: guestCount,
       eventDate: eventDate,
-      serviceTime: serviceTime,
+      mealCategory: mealCategory,
       venueAddress: venueAddress,
+      pincode: pincode,
+      customerName: customerName,
+      customerPhone: customerPhone,
+      customerEmail: customerEmail,
     );
 
     if (success) {
@@ -63,87 +65,17 @@ class ReviewScreen extends StatelessWidget {
           selectedMenuItems: selectedMenuItems,
           guestCount: guestCount,
           eventDate: eventDate,
-          serviceTime: serviceTime,
+          mealCategory: mealCategory,
           venueAddress: venueAddress,
+          pincode: pincode,
+          customerName: customerName,
+          customerPhone: customerPhone,
+          customerEmail: customerEmail,
         ),
       );
     }
   }
 
-  // Show login dialog
-  Future<bool?> _showLoginDialog() async {
-    final authController = Get.find<AuthController>();
-
-    return Get.dialog<bool>(
-      Obx(
-        () => AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          title: Row(
-            children: [
-              Icon(Icons.restaurant_menu, color: AppColors.primaryOrange),
-              const SizedBox(width: 12),
-              const Text(
-                'Sign In Required',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text(
-                'Please sign in to save your booking',
-                style: TextStyle(fontSize: 16),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 24),
-              if (authController.isLoading.value)
-                const CircularProgressIndicator()
-              else
-                ElevatedButton.icon(
-                  onPressed: () async {
-                    final success = await authController.signInWithGoogle();
-                    if (success) {
-                      Get.back(result: true);
-                    }
-                  },
-                  icon: const Icon(Icons.login, color: Colors.black87),
-                  label: const Text(
-                    'Sign in with Google',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                  ),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: Colors.black87,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 24,
-                      vertical: 16,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      side: BorderSide(color: Colors.grey.shade300, width: 1),
-                    ),
-                    elevation: 2,
-                    minimumSize: const Size(double.infinity, 56),
-                  ),
-                ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: authController.isLoading.value
-                  ? null
-                  : () => Get.back(result: false),
-              child: const Text('Cancel'),
-            ),
-          ],
-        ),
-      ),
-      barrierDismissible: false,
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -185,10 +117,24 @@ class ReviewScreen extends StatelessWidget {
                   '${eventDate.day}/${eventDate.month}/${eventDate.year}',
                 ),
                 _buildDetailRow(
-                  l10n?.serviceTime ?? 'Service Time',
-                  serviceTime,
+                  l10n?. mealTypeLabel ?? 'Meal Category',
+                  mealCategory,
                 ),
                 _buildDetailRow(l10n?.venue ?? 'Venue', venueAddress),
+                _buildDetailRow('Pincode', pincode),
+              ],
+            ),
+
+            const SizedBox(height: 16),
+
+            // Customer Details Card
+            _buildSectionCard(
+              title: 'Customer Details',
+              icon: Icons.person,
+              children: [
+                _buildDetailRow('Name', customerName),
+                _buildDetailRow('Phone', customerPhone),
+                _buildDetailRow('Email', customerEmail),
               ],
             ),
 

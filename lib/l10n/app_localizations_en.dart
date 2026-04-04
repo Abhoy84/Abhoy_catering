@@ -42,14 +42,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bestInWestBengal => 'BEST IN WEST BENGAL';
 
   @override
-  String get heroTitle => 'Exquisite Catering in\nDigha – ';
+  String get heroTitle => 'Premium Catering in\nDigha – ';
 
   @override
-  String get heroTitleHighlight => 'From Sea to\nPlate';
+  String get heroTitleHighlight => 'Finest Taste\nExperience';
 
   @override
   String get heroDescription =>
-      'Celebrate your special moments with the authentic soul of Bengal. We bring you the freshest catches from the Digha coast and traditional recipes passed down through generations.';
+      'Celebrate your special moments with the authentic soul of Bengal. We bring you the finest local ingredients and traditional recipes passed down through generations.';
 
   @override
   String get startBooking => 'Start Booking';
@@ -142,13 +142,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactUs => 'Contact Us';
 
   @override
-  String get address => 'New Digha, West Bengal, India';
+  String get address => 'Mangalpur, Ramnagar, West Bengal';
 
   @override
-  String get phone => '+91 98765 43210';
+  String get phone => '+91 8967613858';
 
   @override
-  String get email => 'info@abhaycatering.com';
+  String get whatsapp => '+91 7364814984';
+
+  @override
+  String get email => 'abhaycatering73@gmail.com';
 
   @override
   String get quickLinks => 'Quick Links';
@@ -228,6 +231,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ringCeremonyBengali => '(আংটি অনুষ্ঠান / रिंग)';
 
   @override
+  String get reception => 'Reception (Boubhat)';
+
+  @override
+  String get adyashraddha => 'Shraddha (Adyashraddha)';
+
+  @override
+  String get saadh => 'Baby Shower (Saadh)';
+
+  @override
+  String get annaprashan => 'Rice Ceremony (Annaprashan)';
+
+  @override
+  String get batsorik => 'Annual Memorial (Batsorik)';
+
+  @override
   String get otherEvent => 'Other Event';
 
   @override
@@ -295,11 +313,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serviceTime => 'Service Time';
 
   @override
-  String get venueAddress => 'Venue Address in Digha';
+  String get venueAddress => 'Address';
 
   @override
   String get venueHint =>
-      'Enter specific location (e.g., Near New Digha Sea Beach, Hotel Seashore Complex, or private residence in Old Digha)';
+      'Enter specific location (e.g., Near New Digha Beach, Hotel Complex, or private residence)';
 
   @override
   String get serviceArea =>
@@ -558,4 +576,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestCount => 'Guest Count';
+
+  @override
+  String get newBookingLabel => 'NEW BOOKING';
+
+  @override
+  String get newBookingTitle => 'Book Your Catering';
+
+  @override
+  String get newBookingHeading => 'Fill in Your Details';
+
+  @override
+  String get newBookingSubheading =>
+      'Please provide your information to book our catering service.';
+
+  @override
+  String get personalInfoSection => 'Personal Information';
+
+  @override
+  String get eventDetailsSection => 'Event Details';
+
+  @override
+  String get fullNameLabel => 'Full Name';
+
+  @override
+  String get fullNameHint => 'Enter your full name';
+
+  @override
+  String get emailLabel => 'Email Address';
+
+  @override
+  String get emailHint => 'Enter your email address';
+
+  @override
+  String get mobileLabel => 'Mobile Number';
+
+  @override
+  String get mobileHint => 'Enter your mobile number';
+
+  @override
+  String get eventTypeLabel => 'Event Type';
+
+  @override
+  String get selectEventTypeHint => 'Select an event type';
+
+  @override
+  String get serviceTypeLabel => 'Service Type';
+
+  @override
+  String get selectServiceTypeHint => 'Select a service type';
+
+  @override
+  String get eventDateLabel => 'Event Date';
+
+  @override
+  String get selectDateHint => 'Select event date';
+
+  @override
+  String get submitBooking => 'Submit Booking';
+
+  @override
+  String get mealTypeLabel => 'Meal Category';
+
+  @override
+  String get breakfast => 'Breakfast';
+
+  @override
+  String get lunch => 'Lunch';
+
+  @override
+  String get dinner => 'Dinner';
+
+  @override
+  String get selectMealTypeHint => 'Select a meal category';
+
+  @override
+  String get allFieldsRequired =>
+      'All fields are required to submit your booking';
+
+  @override
+  String get myBookings => 'My Bookings';
+
+  @override
+  String get trackMyBooking => 'Track My Booking';
+
+  @override
+  String get seeMyBooking => 'See My Booking';
+
+  @override
+  String get enterPhoneToTrack =>
+      'Enter your phone number to track your reservation status.';
+
+  @override
+  String get phoneLabel => 'Phone Number';
+
+  @override
+  String get phoneHint => 'e.g. 9876543210';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get noBookingsFound => 'No bookings found for this number.';
+
+  @override
+  String get bookingStatus => 'Booking Status';
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusConfirmed => 'Confirmed';
+
+  @override
+  String get statusCancelled => 'Cancelled';
 }

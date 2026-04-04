@@ -67,6 +67,12 @@ class MenuSelectionController extends GetxController {
     }
   }
 
+  void setCategoryIndex(int index) {
+    if (index >= 0 && index < categories.length) {
+      currentCategoryIndex.value = index;
+    }
+  }
+
   void addItem(String itemName) {
     selectedItems[itemName] = (selectedItems[itemName] ?? 0) + 1;
   }
