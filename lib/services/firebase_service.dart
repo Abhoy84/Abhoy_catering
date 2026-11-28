@@ -1,147 +1,154 @@
-import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/foundation.dart';
 import '../models/booking.dart';
 import '../models/menu_item.dart';
 
-class FirebaseService {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  final FirebaseStorage _storage = FirebaseStorage.instance;
+/// Thrown when a customer already has a booking for the same day and meal.
+class DuplicateBookingException implements Exception {
+  const DuplicateBookingException();
 
-  // Collection reference
-  CollectionReference get bookingsCollection =>
+  @override
+  String toString() => 'A booking already exists for this day and meal.';
+}
+
+class FirebaseService {
+  FirebaseService({FirebaseFirestore? firestore})
+      : _firestore = firestore ?? FirebaseFirestore.instance;
+
+  final FirebaseFirestore _firestore;
+
+  CollectionReference<Map<String, dynamic>> get bookingsCollection =>
       _firestore.collection('bookings');
 
-  CollectionReference get menuItemsCollection =>
+  /// One document per (email, day, meal). Its existence is the lock that
+  /// prevents two concurrent submissions from both being accepted.
+  CollectionReference<Map<String, dynamic>> get bookingSlotsCollection =>
+      _firestore.collection('booking_slots');
+
+  CollectionReference<Map<String, dynamic>> get menuItemsCollection =>
       _firestore.collection('menu_items');
 
-  // Create a new booking
+  /// Deterministic slot id for a customer/day/meal combination.
+  static String slotId({
+    required String email,
+    required DateTime date,
+    required String mealCategory,
+  }) {
+    final day =
+        '${date.year.toString().padLeft(4, '0')}'
+        '${date.month.toString().padLeft(2, '0')}'
+        '${date.day.toString().padLeft(2, '0')}';
+    final safeEmail = email.trim().toLowerCase().replaceAll('/', '_');
+    return '${safeEmail}_${day}_${mealCategory.toLowerCase()}';
+  }
+
+  /// Creates a booking whose Firestore document id equals [Booking.id].
+  ///
+  /// When the booking has an email, a slot document is written in the same
+  /// transaction; if the slot already exists a [DuplicateBookingException] is
+  /// thrown and nothing is written.
   Future<String> createBooking(Booking booking) async {
-    try {
-      DocumentReference docRef = await bookingsCollection.add(booking.toMap());
-      return docRef.id;
-    } catch (e) {
-      throw Exception('Failed to create booking: $e');
-    }
-  }
+    final bookingRef = bookingsCollection.doc(booking.id);
+    final email = booking.customerEmail?.trim() ?? '';
 
-  // Get a single booking by ID
-  Future<Booking?> getBooking(String bookingId) async {
-    try {
-      DocumentSnapshot doc = await bookingsCollection.doc(bookingId).get();
-      if (doc.exists) {
-        return Booking.fromMap(doc.data() as Map<String, dynamic>, doc.id);
-      }
-      return null;
-    } catch (e) {
-      throw Exception('Failed to get booking: $e');
+    if (email.isEmpty) {
+      await bookingRef.set(booking.toMap());
+      return booking.id;
     }
-  }
 
-  // Get bookings by phone number (for customer to view their bookings)
-  Stream<List<Booking>> getBookingsByPhone(String phoneNumber) {
-    // We remove .orderBy to avoid needing a Firebase Composite Index
-    return bookingsCollection
-        .where('customerPhone', isEqualTo: phoneNumber)
-        .snapshots()
-        .map((snapshot) {
-      final bookings = snapshot.docs.map((doc) {
-        return Booking.fromMap(doc.data() as Map<String, dynamic>, doc.id);
-      }).toList();
-      // Sort locally
-      bookings.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      return bookings;
+    final slotRef = bookingSlotsCollection.doc(
+      slotId(
+        email: email,
+        date: booking.eventDate,
+        mealCategory: booking.mealCategory,
+      ),
+    );
+
+    await _firestore.runTransaction((tx) async {
+      final slot = await tx.get(slotRef);
+      if (slot.exists) throw const DuplicateBookingException();
+      tx.set(slotRef, {
+        'bookingId': booking.id,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      tx.set(bookingRef, booking.toMap());
     });
+    return booking.id;
   }
 
-  // Check if a booking already exists for the same email, date, and meal category
+  Future<Booking?> getBooking(String bookingId) async {
+    final doc = await bookingsCollection.doc(bookingId).get();
+    final data = doc.data();
+    return data == null ? null : Booking.fromMap(data, doc.id);
+  }
+
+  /// Bookings made before slot documents existed have no lock, so they are
+  /// checked by querying. Errors are logged and treated as "no booking" because
+  /// the slot transaction in [createBooking] is the authoritative check.
   Future<bool> checkExistingBooking({
     required String email,
     required DateTime date,
     required String mealCategory,
   }) async {
     try {
-      // Create start and end of the day for date comparison
-      final startOfDay = DateTime(date.year, date.month, date.day);
-      final endOfDay = DateTime(date.year, date.month, date.day, 23, 59, 59);
-
-      // We only query by email to avoid needing a complex composite index.
-      // Filtering happens locally in Dart.
-      final querySnapshot = await bookingsCollection
+      final snapshot = await bookingsCollection
           .where('customerEmail', isEqualTo: email)
           .get();
-
-      for (var doc in querySnapshot.docs) {
-        final data = doc.data() as Map<String, dynamic>;
-        final String? docMeal = data['mealCategory']?.toString();
-        final Timestamp? docDateStamp = data['eventDate'] as Timestamp?;
-        
-        if (docMeal == mealCategory && docDateStamp != null) {
-          final docDate = docDateStamp.toDate();
-          if (docDate.isAfter(startOfDay.subtract(const Duration(seconds: 1))) && 
-              docDate.isBefore(endOfDay.add(const Duration(seconds: 1)))) {
-            return true;
-          }
+      return snapshot.docs.any((doc) {
+        final data = doc.data();
+        final stamp = data['eventDate'];
+        if (data['mealCategory']?.toString() != mealCategory ||
+            stamp is! Timestamp) {
+          return false;
         }
-      }
-      return false;
+        return isSameDay(stamp.toDate(), date);
+      });
     } catch (e) {
-      print('Error checking existing booking: $e');
-      return false; // Fail open or closed based on preference, here failing open mostly
+      debugPrint('Legacy duplicate-booking check failed: $e');
+      return false;
     }
   }
 
-  // Get bookings by email (for customer to view their bookings)
-  Stream<List<Booking>> getBookingsByEmail(String email) {
-    // We remove .orderBy to avoid needing a Firebase Composite Index
+  static bool isSameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  Stream<List<Booking>> getBookingsByPhone(String phoneNumber) =>
+      _bookingsWhere('customerPhone', phoneNumber);
+
+  Stream<List<Booking>> getBookingsByEmail(String email) =>
+      _bookingsWhere('customerEmail', email);
+
+  // No orderBy, to avoid needing a composite index; sorted locally instead.
+  Stream<List<Booking>> _bookingsWhere(String field, String value) {
     return bookingsCollection
-        .where('customerEmail', isEqualTo: email)
+        .where(field, isEqualTo: value)
         .snapshots()
         .map((snapshot) {
-      final bookings = snapshot.docs.map((doc) {
-        return Booking.fromMap(doc.data() as Map<String, dynamic>, doc.id);
-      }).toList();
-      // Sort locally
+      final bookings = snapshot.docs
+          .map((doc) => Booking.fromMap(doc.data(), doc.id))
+          .toList();
       bookings.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       return bookings;
     });
   }
 
-  // MARK: - Storage
-  /*
-  Future<String> uploadImage(dynamic file, String path) async {
-    try {
-      Reference ref = _storage.ref().child(path);
-      UploadTask uploadTask = ref.putFile(file);
-      TaskSnapshot snapshot = await uploadTask;
-      return await snapshot.ref.getDownloadURL();
-    } catch (e) {
-      throw Exception('Failed to upload image: $e');
-    }
-  }
-  */
-
-  // MARK: - Menu Items
-
-  // Get all menu items
   Stream<List<MenuItem>> getMenuItems() {
-    return menuItemsCollection.orderBy('nameEn').snapshots().map((snapshot) {
-      return snapshot.docs.map((doc) {
-        return MenuItem.fromMap(doc.id, doc.data() as Map<String, dynamic>);
-      }).toList();
-    });
+    return menuItemsCollection.orderBy('nameEn').snapshots().map(
+          (snapshot) => snapshot.docs
+              .map((doc) => MenuItem.fromMap(doc.id, doc.data()))
+              .toList(),
+        );
   }
 
-  // Get menu items by category
   Stream<List<MenuItem>> getMenuItemsByCategory(String category) {
     return menuItemsCollection
         .where('category', isEqualTo: category)
         .orderBy('nameEn')
         .snapshots()
-        .map((snapshot) {
-          return snapshot.docs.map((doc) {
-            return MenuItem.fromMap(doc.id, doc.data() as Map<String, dynamic>);
-          }).toList();
-        });
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => MenuItem.fromMap(doc.id, doc.data()))
+              .toList(),
+        );
   }
 }

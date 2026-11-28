@@ -1,18 +1,14 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import '../config/app_config.dart';
 
 class EmailService {
-  // ===== 🔧 EMAILJS CONFIGURATION =====
-  static const String _serviceId = 'service_uerkpu5'; 
-  static const String _templateId = 'template_xxuguax'; // ← Customer template
-  static const String _ownerTemplateId = 'template_qolkd7x'; // ← Owner template
-  static const String _publicKey = 'o7AzYNLKFU9IXHP0M'; 
-  static const String _ownerEmail = 'abhaycatering73@gmail.com'; // ← Your email
-  // =====================================
+  static final Uri _url =
+      Uri.parse('https://api.emailjs.com/api/v1.0/email/send');
 
-  static const String _url = 'https://api.emailjs.com/api/v1.0/email/send';
-
-  /// Sends two emails: one to the customer and one to the owner.
+  /// Sends a confirmation to the customer and a notification to the owner.
+  /// Returns true only if both were accepted.
   static Future<bool> sendBookingEmails({
     required String customerName,
     required String customerEmail,
@@ -24,67 +20,72 @@ class EmailService {
     required String venueAddress,
     required String pincode,
     required String guestCount,
+    http.Client? client,
   }) async {
-    try {
-      // 1. SEND CONFIRMATION TO CUSTOMER ✉️
-      final customerResponse = await http.post(
-        Uri.parse(_url),
-        headers: {'Content-Type': 'application/json', 'origin': 'http://localhost'},
-        body: json.encode({
-          'service_id': _serviceId,
-          'template_id': _templateId,
-          'user_id': _publicKey,
-          'template_params': {
-            'to_email': customerEmail, // ← Send to user's email
-            'to_name': customerName,
-            'from_name': 'Abhoy Catering',
-            'mobile': mobile,
-            'event_type': eventType,
-            'service_type': serviceType,
-            'event_date': eventDate,
-            'meal_type': mealType,
-            'venue_address': venueAddress,
-            'pincode': pincode,
-            'guest_count': guestCount,
-          },
-        }),
+    if (!AppConfig.isEmailConfigured) {
+      debugPrint(
+        'EmailJS is not configured; skipping booking emails. '
+        'Run with --dart-define-from-file=env.json.',
       );
-
-      // 2. SEND NOTIFICATION TO OWNER (YOU) 🔔
-      final ownerResponse = await http.post(
-        Uri.parse(_url),
-        headers: {'Content-Type': 'application/json', 'origin': 'http://localhost'},
-        body: json.encode({
-          'service_id': _serviceId,
-          'template_id': _ownerTemplateId,
-          'user_id': _publicKey,
-          'template_params': {
-            'to_email': _ownerEmail, // ← Send to your email
-            'to_name': 'Abhoy Catering Team',
-            'from_name': customerName,
-            'customer_email': customerEmail,
-            'mobile': mobile,
-            'event_type': eventType,
-            'service_type': serviceType,
-            'event_date': eventDate,
-            'meal_type': mealType,
-            'venue_address': venueAddress,
-            'pincode': pincode,
-            'guest_count': guestCount,
-          },
-        }),
-      );
-
-      bool customerOk = customerResponse.statusCode == 200;
-      bool ownerOk = ownerResponse.statusCode == 200;
-
-      print('📧 Customer Email Service: ${customerOk ? "✅ Sent" : "❌ Failed"}');
-      print('📧 Owner Email Service: ${ownerOk ? "✅ Sent" : "❌ Failed"}');
-
-      return customerOk && ownerOk;
-    } catch (e) {
-      print('❌ Network Error: $e');
       return false;
     }
+
+    final details = {
+      'mobile': mobile,
+      'event_type': eventType,
+      'service_type': serviceType,
+      'event_date': eventDate,
+      'meal_type': mealType,
+      'venue_address': venueAddress,
+      'pincode': pincode,
+      'guest_count': guestCount,
+    };
+
+    final httpClient = client ?? http.Client();
+    try {
+      final results = await Future.wait([
+        _send(httpClient, AppConfig.emailJsCustomerTemplateId, {
+          'to_email': customerEmail,
+          'to_name': customerName,
+          'from_name': 'Abhoy Catering',
+          ...details,
+        }),
+        _send(httpClient, AppConfig.emailJsOwnerTemplateId, {
+          'to_email': AppConfig.ownerEmail,
+          'to_name': 'Abhoy Catering Team',
+          'from_name': customerName,
+          'customer_email': customerEmail,
+          ...details,
+        }),
+      ]);
+      debugPrint('Booking emails: customer=${results[0]}, owner=${results[1]}');
+      return results.every((ok) => ok);
+    } catch (e) {
+      debugPrint('Booking email network error: $e');
+      return false;
+    } finally {
+      if (client == null) httpClient.close();
+    }
+  }
+
+  static Future<bool> _send(
+    http.Client client,
+    String templateId,
+    Map<String, String> params,
+  ) async {
+    final response = await client.post(
+      _url,
+      headers: {
+        'Content-Type': 'application/json',
+        'origin': 'http://localhost',
+      },
+      body: json.encode({
+        'service_id': AppConfig.emailJsServiceId,
+        'template_id': templateId,
+        'user_id': AppConfig.emailJsPublicKey,
+        'template_params': params,
+      }),
+    );
+    return response.statusCode == 200;
   }
 }

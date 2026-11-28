@@ -11,7 +11,7 @@ class LogisticsScreen extends StatelessWidget {
   final String serviceType;
   final Map<String, int> selectedMenuItems;
 
-  LogisticsScreen({
+  const LogisticsScreen({
     super.key,
     required this.eventType,
     required this.serviceType,
@@ -129,7 +129,7 @@ class LogisticsScreen extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: AppColors.primaryOrange.withOpacity(0.3),
+                  color: AppColors.primaryOrange.withValues(alpha: 0.3),
                 ),
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -228,7 +228,7 @@ class LogisticsScreen extends StatelessWidget {
               Container(
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryOrange.withOpacity(0.2),
+                  color: AppColors.primaryOrange.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -327,7 +327,7 @@ class LogisticsScreen extends StatelessWidget {
                   hintText: l10n?.venueHint ??
                       'Enter location (e.g., Near New Digha Sea Beach)',
                   hintStyle: TextStyle(
-                    color: AppColors.textGrey.withOpacity(0.6),
+                    color: AppColors.textGrey.withValues(alpha: 0.6),
                     fontSize: isMobile ? 13 : 14,
                   ),
                   prefixIcon: const Padding(
@@ -730,7 +730,7 @@ class LogisticsScreen extends StatelessWidget {
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(
-              color: AppColors.textGrey.withOpacity(0.5),
+              color: AppColors.textGrey.withValues(alpha: 0.5),
               fontSize: isMobile ? 13 : 14,
             ),
             prefixIcon: Icon(icon, color: AppColors.primaryOrange, size: 18),
@@ -797,7 +797,7 @@ class LogisticsScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -809,7 +809,7 @@ class LogisticsScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: AppColors.primaryOrange.withOpacity(0.1),
+              color: AppColors.primaryOrange.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(icon, color: AppColors.primaryOrange, size: 24),
@@ -842,12 +842,12 @@ class LogisticsScreen extends StatelessWidget {
             children: [
               Text(
                 l10n?.copyright ?? '© 2023 Digha Catering Services. All rights reserved.',
-                style: TextStyle(fontSize: 11, color: AppColors.textGrey.withOpacity(0.8)),
+                style: TextStyle(fontSize: 11, color: AppColors.textGrey.withValues(alpha: 0.8)),
               ),
-              Text('|', style: TextStyle(color: AppColors.textGrey.withOpacity(0.8), fontSize: 11)),
+              Text('|', style: TextStyle(color: AppColors.textGrey.withValues(alpha: 0.8), fontSize: 11)),
               Text(
                 'Privacy Policy',
-                style: TextStyle(fontSize: 11, color: AppColors.textGrey.withOpacity(0.8)),
+                style: TextStyle(fontSize: 11, color: AppColors.textGrey.withValues(alpha: 0.8)),
               ),
             ],
           ),

@@ -156,7 +156,7 @@ class _ConfirmationScreenState extends State<ConfirmationScreen>
               ),
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: AppColors.primaryOrange.withOpacity(0.3),
+                  color: AppColors.primaryOrange.withValues(alpha: 0.3),
                 ),
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -234,7 +234,7 @@ class _ConfirmationScreenState extends State<ConfirmationScreen>
                   width: isMobile ? 80 : 100,
                   height: isMobile ? 80 : 100,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF4ADE80).withOpacity(0.1),
+                    color: const Color(0xFF4ADE80).withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -480,7 +480,7 @@ class _ConfirmationScreenState extends State<ConfirmationScreen>
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -545,7 +545,7 @@ class _ConfirmationScreenState extends State<ConfirmationScreen>
           decoration: BoxDecoration(
             color: isCompleted
                 ? AppColors.primaryOrange
-                : AppColors.primaryOrange.withOpacity(0.1),
+                : AppColors.primaryOrange.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(
@@ -735,7 +735,7 @@ class _ConfirmationScreenState extends State<ConfirmationScreen>
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -817,7 +817,7 @@ class _ConfirmationScreenState extends State<ConfirmationScreen>
                 '© 2024 Digha Catering Services. All rights reserved.\nPlot 105, New Digha, West Bengal',
             style: TextStyle(
               fontSize: 12,
-              color: AppColors.textGrey.withOpacity(0.8),
+              color: AppColors.textGrey.withValues(alpha: 0.8),
             ),
             textAlign: TextAlign.center,
           ),

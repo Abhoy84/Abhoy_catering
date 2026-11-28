@@ -17,11 +17,6 @@ class BookingController extends GetxController {
   final RxString errorMessage = ''.obs;
   final Rx<Booking?> currentBooking = Rx<Booking?>(null);
 
-  @override
-  void onInit() {
-    // Initialize streams if needed
-  }
-
   // Submit booking
   Future<bool> submitBooking({
     required String eventType,
@@ -47,30 +42,17 @@ class BookingController extends GetxController {
         throw Exception('Firebase is not initialized. Please restart the app.');
       }
 
-      if (customerEmail.isNotEmpty) {
-        final exists = await _firebaseService.checkExistingBooking(
-          email: customerEmail,
-          date: eventDate,
-          mealCategory: mealCategory,
-        );
-
-        if (exists) {
-          Get.snackbar(
-            'Already Booked',
-            'A booking already exists for $customerEmail on this day for $mealCategory.',
-            snackPosition: SnackPosition.BOTTOM,
-            backgroundColor: Colors.red.shade700,
-            colorText: Colors.white,
-            duration: const Duration(seconds: 4),
-          );
-          isSubmitting.value = false;
-          return false;
-        }
+      if (customerEmail.isNotEmpty &&
+          await _firebaseService.checkExistingBooking(
+            email: customerEmail,
+            date: eventDate,
+            mealCategory: mealCategory,
+          )) {
+        _showAlreadyBooked(customerEmail, mealCategory);
+        return false;
       }
 
-      // Generate unique booking ID
-      const uuid = Uuid();
-      final bookingId = uuid.v4();
+      final bookingId = const Uuid().v4();
 
       // Create booking object with user info
       final booking = Booking(
@@ -90,12 +72,9 @@ class BookingController extends GetxController {
         customerEmail: customerEmail,
       );
 
-      print('📝 Creating booking: $bookingId for $customerName');
-
-      // Save to Firebase
+      // The Firestore document id is the booking id, so the id shown to the
+      // customer matches the stored record.
       await _firebaseService.createBooking(booking);
-
-      print('✅ Booking saved successfully!');
 
       // Store current booking
       currentBooking.value = booking;
@@ -137,18 +116,18 @@ class BookingController extends GetxController {
       }
 
       return true;
+    } on DuplicateBookingException {
+      _showAlreadyBooked(customerEmail, mealCategory);
+      return false;
     } catch (e) {
-      print('❌ Error saving booking: $e');
+      debugPrint('Error saving booking: $e');
       errorMessage.value = e.toString();
-
-      // Show error message
       Get.snackbar(
         'Error',
-        'Error: ${e.toString()}',
+        'Could not save your booking. Please check your connection and try again.',
         snackPosition: SnackPosition.BOTTOM,
         duration: const Duration(seconds: 5),
       );
-
       return false;
     } finally {
       isSubmitting.value = false;
@@ -166,6 +145,17 @@ class BookingController extends GetxController {
   // Get bookings by phone number search
   Stream<List<Booking>> getBookingsByPhoneNumber(String phoneNumber) {
     return _firebaseService.getBookingsByPhone(phoneNumber);
+  }
+
+  void _showAlreadyBooked(String email, String mealCategory) {
+    Get.snackbar(
+      'Already Booked',
+      'A booking already exists for $email on this day for $mealCategory.',
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: Colors.red.shade700,
+      colorText: Colors.white,
+      duration: const Duration(seconds: 4),
+    );
   }
 
   void clearCurrentBooking() {

@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../config/app_config.dart';
 
 class WhatsAppService {
-  static const String _phoneNumber = '+917364814984';
+  static const String _phoneNumber = AppConfig.whatsAppNumber;
 
   /// Launches WhatsApp with a generic message.
   static Future<void> launchGeneralInquiry() async {
@@ -35,12 +37,12 @@ class WhatsAppService {
       if (await canLaunchUrl(uri)) {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
       } else {
-        print('Could not launch WhatsApp URL: $url');
+        debugPrint('Could not launch WhatsApp URL: $url');
         // Fallback for some environments
         await launchUrl(uri, mode: LaunchMode.platformDefault);
       }
     } catch (e) {
-      print('Error launching WhatsApp: $e');
+      debugPrint('Error launching WhatsApp: $e');
     }
   }
 }

@@ -150,7 +150,7 @@ class ServiceTypeScreen extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: AppColors.primaryOrange.withOpacity(0.3),
+                    color: AppColors.primaryOrange.withValues(alpha: 0.3),
                   ),
                   borderRadius: BorderRadius.circular(20),
                 ),
@@ -246,7 +246,7 @@ class ServiceTypeScreen extends StatelessWidget {
               Container(
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryOrange.withOpacity(0.2),
+                  color: AppColors.primaryOrange.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -405,7 +405,7 @@ class ServiceTypeScreen extends StatelessWidget {
                     backgroundColor: AppColors.primaryOrange,
                     foregroundColor: Colors.white,
                     disabledBackgroundColor: AppColors.primaryOrange
-                        .withOpacity(0.5),
+                        .withValues(alpha: 0.5),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -435,7 +435,7 @@ class ServiceTypeScreen extends StatelessWidget {
                   'Please select a service type to continue',
               style: TextStyle(
                 fontSize: 12,
-                color: AppColors.textGrey.withOpacity(0.8),
+                color: AppColors.textGrey.withValues(alpha: 0.8),
               ),
             ),
           ],
@@ -512,8 +512,8 @@ class ServiceTypeScreen extends StatelessWidget {
             boxShadow: [
               BoxShadow(
                 color: isSelected
-                    ? AppColors.primaryOrange.withOpacity(0.3)
-                    : Colors.black.withOpacity(0.08),
+                    ? AppColors.primaryOrange.withValues(alpha: 0.3)
+                    : Colors.black.withValues(alpha: 0.08),
                 blurRadius: isSelected ? 20 : 10,
                 offset: const Offset(0, 4),
                 spreadRadius: isSelected ? 2 : 0,
@@ -533,7 +533,7 @@ class ServiceTypeScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(isMobile ? 12 : 20),
                   boxShadow: [
                     BoxShadow(
-                      color: option.gradient.colors.first.withOpacity(0.4),
+                      color: option.gradient.colors.first.withValues(alpha: 0.4),
                       blurRadius: 15,
                       offset: const Offset(0, 8),
                     ),
@@ -563,7 +563,7 @@ class ServiceTypeScreen extends StatelessWidget {
                   subtitle,
                   style: TextStyle(
                     fontSize: isMobile ? 9 : 11,
-                    color: AppColors.textGrey.withOpacity(0.8),
+                    color: AppColors.textGrey.withValues(alpha: 0.8),
                     fontWeight: FontWeight.w500,
                   ),
                   textAlign: TextAlign.center,
@@ -638,7 +638,7 @@ class ServiceTypeScreen extends StatelessWidget {
                 '© 2024 Abhay Catering Services. All Rights Reserved.',
             style: TextStyle(
               fontSize: 12,
-              color: AppColors.textGrey.withOpacity(0.8),
+              color: AppColors.textGrey.withValues(alpha: 0.8),
             ),
             textAlign: TextAlign.center,
           ),

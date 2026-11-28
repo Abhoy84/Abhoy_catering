@@ -9,7 +9,7 @@ class ContactScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.contact)),
-      body: Center(child: Text(l10n.contact + ' - Form will go here')),
+      body: Center(child: Text('${l10n.contact} - Form will go here')),
     );
   }
 }

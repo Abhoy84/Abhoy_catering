@@ -121,10 +121,12 @@ class MenuSelectionController extends GetxController {
       String type = item.type;
       String categoryTab = selectedCategory;
 
-      if (categoryTab == 'Starters')
+      if (categoryTab == 'Starters') {
         return type == 'Starter' || type == 'Starters';
-      if (categoryTab == 'Desserts')
+      }
+      if (categoryTab == 'Desserts') {
         return type == 'Dessert' || type == 'Desserts';
+      }
       return type == categoryTab;
     }).toList();
   }

@@ -87,7 +87,7 @@ class BookingScreen extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: AppColors.primaryOrange.withOpacity(0.3),
+                    color: AppColors.primaryOrange.withValues(alpha: 0.3),
                   ),
                   borderRadius: BorderRadius.circular(20),
                 ),
@@ -183,7 +183,7 @@ class BookingScreen extends StatelessWidget {
               Container(
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryOrange.withOpacity(0.2),
+                  color: AppColors.primaryOrange.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -300,7 +300,7 @@ class BookingScreen extends StatelessWidget {
                         l10n?.customEventHint ??
                         'e.g. Corporate Meet, Anniversary',
                     hintStyle: TextStyle(
-                      color: AppColors.textGrey.withOpacity(0.6),
+                      color: AppColors.textGrey.withValues(alpha: 0.6),
                       fontSize: isMobile ? 13 : 14,
                     ),
                     filled: true,
@@ -349,7 +349,7 @@ class BookingScreen extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primaryOrange,
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor: AppColors.primaryOrange.withOpacity(0.5),
+                  disabledBackgroundColor: AppColors.primaryOrange.withValues(alpha: 0.5),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -378,7 +378,7 @@ class BookingScreen extends StatelessWidget {
             l10n?.pleaseSelectEvent ?? 'Please select an event to continue',
             style: TextStyle(
               fontSize: 12,
-              color: AppColors.textGrey.withOpacity(0.8),
+              color: AppColors.textGrey.withValues(alpha: 0.8),
             ),
           ),
         ],
@@ -414,7 +414,7 @@ class BookingScreen extends StatelessWidget {
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -427,7 +427,7 @@ class BookingScreen extends StatelessWidget {
                 margin: EdgeInsets.all(isMobile ? 12 : 24),
                 padding: EdgeInsets.all(isMobile ? 16 : 32),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryOrange.withOpacity(0.1),
+                  color: AppColors.primaryOrange.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(icon, size: isMobile ? 32 : 48, color: AppColors.primaryOrange),
@@ -451,7 +451,7 @@ class BookingScreen extends StatelessWidget {
                   subtitle,
                   style: TextStyle(
                     fontSize: isMobile ? 10 : 12,
-                    color: AppColors.textGrey.withOpacity(0.8),
+                    color: AppColors.textGrey.withValues(alpha: 0.8),
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -475,7 +475,7 @@ class BookingScreen extends StatelessWidget {
                 '© 2024 Digha Catering Services. All Rights Reserved.',
             style: TextStyle(
               fontSize: 12,
-              color: AppColors.textGrey.withOpacity(0.8),
+              color: AppColors.textGrey.withValues(alpha: 0.8),
             ),
             textAlign: TextAlign.center,
           ),

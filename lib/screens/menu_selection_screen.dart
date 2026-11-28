@@ -109,7 +109,7 @@ class MenuSelectionScreen extends StatelessWidget {
                     decoration: InputDecoration(
                       hintText: 'Search dishes...',
                       hintStyle: TextStyle(
-                        color: AppColors.textGrey.withOpacity(0.6),
+                        color: AppColors.textGrey.withValues(alpha: 0.6),
                         fontSize: 13,
                       ),
                       prefixIcon: Icon(Icons.search, color: AppColors.textGrey, size: 18),
@@ -158,7 +158,7 @@ class MenuSelectionScreen extends StatelessWidget {
                       onChanged: controller.updateSearchQuery,
                       decoration: InputDecoration(
                         hintText: 'Search dishes...',
-                        hintStyle: TextStyle(color: AppColors.textGrey.withOpacity(0.6)),
+                        hintStyle: TextStyle(color: AppColors.textGrey.withValues(alpha: 0.6)),
                         prefixIcon: Icon(Icons.search, color: AppColors.textGrey, size: 20),
                         border: InputBorder.none,
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -295,7 +295,7 @@ class MenuSelectionScreen extends StatelessWidget {
               Container(
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryOrange.withOpacity(0.2),
+                  color: AppColors.primaryOrange.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -480,7 +480,7 @@ class MenuSelectionScreen extends StatelessWidget {
       return Ink(
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.primaryOrange.withOpacity(0.05)
+              ? AppColors.primaryOrange.withValues(alpha: 0.05)
               : Colors.white,
           border: isSelected
               ? Border.all(color: AppColors.primaryOrange, width: 2)
@@ -488,7 +488,7 @@ class MenuSelectionScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 6,
               offset: const Offset(0, 3),
             ),
@@ -597,8 +597,8 @@ class MenuSelectionScreen extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
                             decoration: BoxDecoration(
                               color: item.category == 'VEG'
-                                  ? Colors.green.withOpacity(0.1)
-                                  : Colors.red.withOpacity(0.1),
+                                  ? Colors.green.withValues(alpha: 0.1)
+                                  : Colors.red.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
@@ -669,7 +669,7 @@ class MenuSelectionScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -686,7 +686,7 @@ class MenuSelectionScreen extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryOrange.withOpacity(0.1),
+                      color: AppColors.primaryOrange.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: const Icon(
@@ -875,7 +875,7 @@ class MenuSelectionScreen extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primaryOrange,
                     foregroundColor: Colors.white,
-                    disabledBackgroundColor: AppColors.primaryOrange.withOpacity(0.5),
+                    disabledBackgroundColor: AppColors.primaryOrange.withValues(alpha: 0.5),
                     padding: EdgeInsets.symmetric(vertical: isMobile ? 10 : 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -944,7 +944,7 @@ class MenuSelectionScreen extends StatelessWidget {
             '© 2024 Abhay Catering Services. All Rights Reserved.',
             style: TextStyle(
               fontSize: 12,
-              color: AppColors.textGrey.withOpacity(0.8),
+              color: AppColors.textGrey.withValues(alpha: 0.8),
             ),
           ),
         ],

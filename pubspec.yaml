@@ -38,7 +38,6 @@ dependencies:
     sdk: flutter
   intl: ^0.20.2
   google_fonts: ^6.1.0
-  provider: ^6.0.5
   get: ^4.6.6
   
   # Firebase
@@ -48,8 +47,6 @@ dependencies:
   google_sign_in: ^6.3.0
   google_sign_in_all_platforms: ^1.1.0
   uuid: ^4.5.1
-  firebase_storage: ^12.4.10
-  device_preview: ^1.3.1
   http: ^1.2.1
   mailer: ^6.1.0
   url_launcher: ^6.3.0
@@ -66,6 +63,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  fake_cloud_firestore: ^3.1.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

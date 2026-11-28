@@ -1,0 +1,55 @@
+rules_version = '2';
+
+// NOT DEPLOYED AUTOMATICALLY. Review, then run: firebase deploy --only firestore:rules
+//
+// Admins are identified by a document at /admins/{uid}. Adjust isAdmin() if the
+// admin app uses custom claims instead.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function ownsBooking(data) {
+      return signedIn() && request.auth.token.email != null
+        && data.customerEmail == request.auth.token.email;
+    }
+    function validNewBooking() {
+      let d = request.resource.data;
+      return d.id == request.resource.id
+        && d.status == 'pending'
+        && d.guestCount is int && d.guestCount > 0 && d.guestCount <= 10000
+        && d.eventDate is timestamp
+        && d.mealCategory in ['Breakfast', 'Lunch', 'Dinner', 'breakfast', 'lunch', 'dinner']
+        && d.customerName is string && d.customerName.size() <= 200
+        && d.venueAddress is string && d.venueAddress.size() <= 1000;
+    }
+
+    match /bookings/{bookingId} {
+      // Customers can book without signing in.
+      allow create: if validNewBooking();
+      // Reads are limited to the signed-in owner (by email) or an admin.
+      // NOTE: the signed-out "search by phone" feature on My Bookings will stop
+      // working under this rule; see the deploy notes.
+      allow read: if isAdmin() || ownsBooking(resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    match /booking_slots/{slotId} {
+      // Single-document get is needed by the booking transaction; listing is not.
+      allow get: if true;
+      allow create: if request.resource.data.keys().hasOnly(['bookingId', 'createdAt']);
+      allow update, delete: if isAdmin();
+    }
+
+    match /menu_items/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

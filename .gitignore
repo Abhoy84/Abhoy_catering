@@ -43,3 +43,17 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local build configuration (secrets) - copy env.example.json
+env.json
+
+# Local build/debug output
+*.txt
+!android/**/*.txt
+!ios/**/*.txt
+!windows/**/*.txt
+!linux/**/*.txt
+!macos/**/*.txt
+!web/**/*.txt
+replay_pid*.log
+hs_err_pid*.log

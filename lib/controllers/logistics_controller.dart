@@ -28,7 +28,7 @@ class LogisticsController extends GetxController {
         emailController.text = authController.userEmail ?? '';
       }
     } catch (e) {
-      print('AuthController not found or not initialized yet');
+      debugPrint('AuthController not found or not initialized yet');
     }
 
     // Keep internal controllers in sync

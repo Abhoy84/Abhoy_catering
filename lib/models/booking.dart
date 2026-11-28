@@ -53,24 +53,37 @@ class Booking {
     };
   }
 
-  // Create Booking from Firestore document
+  // Create Booking from Firestore document. Tolerates missing or
+  // unexpectedly typed fields so one bad document can't break a list.
   factory Booking.fromMap(Map<String, dynamic> map, String documentId) {
+    final rawItems = map['selectedMenuItems'];
     return Booking(
       id: documentId,
-      eventType: map['eventType'] ?? '',
-      serviceType: map['serviceType'] ?? '',
-      selectedMenuItems: Map<String, int>.from(map['selectedMenuItems'] ?? {}),
-      guestCount: map['guestCount'] ?? 0,
-      eventDate: (map['eventDate'] as Timestamp).toDate(),
-      mealCategory: map['mealCategory'] ?? '',
-      venueAddress: map['venueAddress'] ?? '',
-      pincode: map['pincode'] ?? '',
-      createdAt: (map['createdAt'] as Timestamp).toDate(),
-      status: map['status'] ?? 'pending',
-      customerName: map['customerName'],
-      customerPhone: map['customerPhone'],
-      customerEmail: map['customerEmail'],
+      eventType: map['eventType']?.toString() ?? '',
+      serviceType: map['serviceType']?.toString() ?? '',
+      selectedMenuItems: rawItems is Map
+          ? rawItems.map(
+              (k, v) => MapEntry(k.toString(), v is num ? v.toInt() : 0),
+            )
+          : <String, int>{},
+      guestCount: (map['guestCount'] as num?)?.toInt() ?? 0,
+      eventDate: _toDate(map['eventDate']),
+      mealCategory: map['mealCategory']?.toString() ?? '',
+      venueAddress: map['venueAddress']?.toString() ?? '',
+      pincode: map['pincode']?.toString() ?? '',
+      createdAt: _toDate(map['createdAt']),
+      status: map['status']?.toString() ?? 'pending',
+      customerName: map['customerName'] as String?,
+      customerPhone: map['customerPhone'] as String?,
+      customerEmail: map['customerEmail'] as String?,
     );
+  }
+
+  static DateTime _toDate(Object? value) {
+    if (value is Timestamp) return value.toDate();
+    if (value is DateTime) return value;
+    if (value is String) return DateTime.tryParse(value) ?? DateTime(1970);
+    return DateTime(1970);
   }
 
   // Create a copy with updated fields

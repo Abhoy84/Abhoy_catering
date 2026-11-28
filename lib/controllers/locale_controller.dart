@@ -15,22 +15,8 @@ class LocaleController extends GetxController {
     Locale('hi'), // Hindi
   ];
 
-  @override
-  void onInit() {
-    super.onInit();
-    // Default is already Bengali.
-    // If you want to enable auto-detection from device settings 
-    // uncomment the following block:
-    /*
-    final systemLocale = Get.deviceLocale;
-    if (systemLocale != null &&
-        supportedLocales.any(
-          (l) => l.languageCode == systemLocale.languageCode,
-        )) {
-      _locale.value = Locale(systemLocale.languageCode);
-    }
-    */
-  }
+  // Default locale is Bengali. To follow the device language instead, set
+  // _locale from Get.deviceLocale in onInit when it is in supportedLocales.
 
   // Set locale
   void setLocale(Locale newLocale) {

@@ -1,4 +1,4 @@
-import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -34,7 +34,7 @@ class PdfService {
         bengaliFont = pw.Font.ttf(fontResponse.bodyBytes.buffer.asByteData());
       }
     } catch (e) {
-      print('Failed to load Bengali font: $e');
+      debugPrint('Failed to load Bengali font: $e');
     }
 
     pdf.addPage(
@@ -180,7 +180,7 @@ class PdfService {
                         pw.Padding(padding: const pw.EdgeInsets.all(8), child: pw.Text('Custom preference available', style: pw.TextStyle(fontSize: 9, color: PdfColors.grey700))),
                       ],
                     );
-                  }).toList(),
+                  }),
                 ],
               ),
 
